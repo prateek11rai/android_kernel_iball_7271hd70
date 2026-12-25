@@ -40,9 +40,6 @@
 #define GSL_MAX_FINGERS		5
 #define GSL_READ_CHUNK		8	/* I2C FIFO size */
 
-#define GSL_RAW_MAX_X		1024
-#define GSL_RAW_MAX_Y		600
-
 #define GSL_REG_DATA		0x80
 #define GSL_REG_HEALTH		0xb0
 #define GSL_REG_ERROR		0xbc
@@ -239,18 +236,15 @@ static void gsl_filter(struct gsl_contact *c, u16 x, u16 y)
 	c->y = gsl_smooth(c->y, y, dy, move_y, max(dx, dy));
 }
 
-/* Raw Y runs along the long side, from the far edge. */
+/* The chip counts in panel pixels; Android turns them with the picture. */
 static void gsl_report_contact(int id, const struct gsl_contact *c)
 {
-	int x = (GSL_RAW_MAX_Y + 1 - c->y) * TPD_RES_X / GSL_RAW_MAX_Y;
-	int y = c->x * TPD_RES_Y / GSL_RAW_MAX_X;
-
 	input_report_key(tpd->dev, BTN_TOUCH, 1);
 	input_report_abs(tpd->dev, ABS_MT_TOUCH_MAJOR, 1);
 	input_report_abs(tpd->dev, ABS_MT_POSITION_X,
-			 clamp(x, 0, TPD_RES_X - 1));
+			 min_t(int, c->x, TPD_RES_X - 1));
 	input_report_abs(tpd->dev, ABS_MT_POSITION_Y,
-			 clamp(y, 0, TPD_RES_Y - 1));
+			 min_t(int, c->y, TPD_RES_Y - 1));
 	input_report_abs(tpd->dev, ABS_MT_TRACKING_ID, id);
 	input_mt_sync(tpd->dev);
 }
