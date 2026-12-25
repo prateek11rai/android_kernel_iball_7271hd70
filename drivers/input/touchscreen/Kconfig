@@ -459,6 +459,13 @@ config TOUCHSCREEN_MTK_EKTF2136
 	bool "EKTF2136 for Mediatek package"
 	depends on TOUCHSCREEN_MTK
 
+config TOUCHSCREEN_MTK_GSLX680
+	bool "Silead GSLx680 for Mediatek package"
+	depends on TOUCHSCREEN_MTK && I2C
+	help
+	  Needs gslx680_fw.h, which is generated from the stock firmware
+	  and is not part of this tree.
+
 config TOUCHSCREEN_MTK_GT9XX
 	bool "GT9XX for Mediatek package"
 	depends on TOUCHSCREEN_MTK

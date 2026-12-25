@@ -19,6 +19,8 @@ ifeq ($(CONFIG_TOUCHSCREEN_MTK_EKTF2136),y)
 obj-y	+=  ektf2136/
 endif
 
+obj-$(CONFIG_TOUCHSCREEN_MTK_GSLX680)	+=  gslx680/
+
 ifeq ($(CONFIG_TOUCHSCREEN_MTK_GT9XX),y)
 obj-y	+=  GT9XX/
 endif
