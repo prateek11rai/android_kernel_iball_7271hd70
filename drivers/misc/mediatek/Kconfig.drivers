@@ -1555,6 +1555,13 @@ config MTK_BQ24160_SUPPORT
 config MTK_MT8193_SUPPORT
 	bool "MTK_MT8193_SUPPORT"
 
+config MTK_MT8193_BRIDGE
+	bool "MT8193 DPI to LVDS bridge"
+	depends on I2C
+	help
+	  Register access and clock control for boards that only use the
+	  MT8193 companion chip to drive an LVDS panel.
+
 # HDMI
 config MTK_HDMI_SUPPORT
 	bool "MTK_HDMI_SUPPORT"
