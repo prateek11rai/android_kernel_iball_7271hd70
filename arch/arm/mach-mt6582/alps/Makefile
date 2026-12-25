@@ -43,14 +43,14 @@ endif
 
 obj-y   +=  lcm/
 #obj-y	+=  hdmi/
-obj-y	+=  camera/camera/
-obj-y	+=  imgsensor/t4k04_mipi_raw/
-obj-y	+=  imgsensor/ov12830_mipi_raw/
-obj-y	+=  imgsensor/ov5648_mipi_raw/
-obj-y	+=  imgsensor/ov5645_mipi_yuv/
-obj-y	+=  imgsensor/gc0311_yuv/
-obj-y	+=  imgsensor/hi708_yuv/
-obj-y   +=  flashlight/constant_flashlight/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  camera/camera/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/t4k04_mipi_raw/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/ov12830_mipi_raw/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/ov5648_mipi_raw/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/ov5645_mipi_yuv/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/gc0311_yuv/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/hi708_yuv/
+obj-$(CONFIG_MTK_FLASHLIGHT)   +=  flashlight/constant_flashlight/
 obj-y	+=  vibrator/
 obj-y	+=  leds/
 obj-y	+=  keypad/

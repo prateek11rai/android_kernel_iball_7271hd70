@@ -149,12 +149,12 @@ obj-$(CONFIG_ZRAM)	+= mlog/
 obj-$(CONFIG_MTK_CAM_CAL_GT24C32A_SUPPORT)	+= cam_cal/GT24c32a_eeprom/
 obj-$(CONFIG_MTK_CAM_CAL_BRCC064GWZ_3_SUPPORT) += cam_cal/BRCC064GWZ_3_eeprom/
 obj-$(CONFIG_MTK_CAM_CAL_BRCB032GWZ_3_SUPPORT) += cam_cal/BRCB032GWZ_3_eeprom/
-obj-y	+= lens/
-obj-y	+= imgsensor/src/
+obj-$(CONFIG_MTK_LENS)	+= lens/
+obj-$(CONFIG_MTK_IMGSENSOR)	+= imgsensor/src/
 
 #exclude mt6735
 
-obj-y	+=  flashlight/src/
+obj-$(CONFIG_MTK_FLASHLIGHT)	+=  flashlight/src/
 
 
 obj-y	+= sync/

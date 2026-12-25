@@ -29,7 +29,7 @@ endif
 # TO-FIX add # for do early porting in JB migration
 obj-y += eint.o mt_freqhopping.o
 obj-$(CONFIG_MT65XX_TRACER) += pmu_v7.o mon_interface.o mt_mon.o mt_emi_bm.o
-obj-y += camera_isp.o
+obj-$(CONFIG_MTK_IMGSENSOR) += camera_isp.o
 obj-y += camera_sysram.o 
 obj-y += camera_pipe_mgr.o
 #obj-y += camera_eis.o
