@@ -272,6 +272,14 @@ __create_page_tables:
 						@ for 64-bit descriptors
 #endif
 
+#ifdef CONFIG_MTK_STOCK_SRAM_CONSOLE
+	/* On-chip memory for the log: 0xf9000000 to 0x00100000, as in mt_io_desc. */
+	ldr	r7, [r10, #PROCINFO_IO_MMUFLAGS]
+	add	r0, r4, #0xf9000000 >> (SECTION_SHIFT - PMD_ORDER)
+	orr	r3, r7, #0x00100000
+	str	r3, [r0]
+#endif
+
 #ifdef CONFIG_DEBUG_LL
 #if !defined(CONFIG_DEBUG_ICEDCC) && !defined(CONFIG_DEBUG_SEMIHOSTING)
 	/*

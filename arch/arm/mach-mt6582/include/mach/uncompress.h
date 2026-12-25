@@ -20,6 +20,37 @@
 #define MT_UART_SPEED *(volatile unsigned char *)(MT_UART_PHY_BASE+0x24)
 
 
+#ifdef CONFIG_MTK_STOCK_SRAM_CONSOLE
+/* See stock_sram_console.c. The UART may be unclocked, and then never ready. */
+#define STOCK_LOG(offset) (*(volatile unsigned int *)(0x0010DC00 + (offset)))
+#define WDT_REG(offset) (*(volatile unsigned int *)(0x10007000 + (offset)))
+
+static void arch_decomp_setup(void)
+{
+    unsigned int low, high;
+
+    /* The bootloader leaves 10 seconds; take the longest the watchdog can do. */
+    WDT_REG(0x04) = 0xFFE8;
+    WDT_REG(0x08) = 0x1971;
+    asm volatile("mrrc p15, 0, %0, %1, c14" : "=r" (low), "=r" (high));
+    STOCK_LOG(0x20) = low;
+    STOCK_LOG(0x04) = 0;
+    STOCK_LOG(0x08) = 0;
+    STOCK_LOG(0x14) = 0;
+    STOCK_LOG(0x00) = 0x43474244;
+}
+
+static inline void putc(int c)
+{
+    unsigned int at = STOCK_LOG(0x04);
+
+    if (at < 0x1B18) {
+        *(volatile unsigned char *)(0x0010DC00 + 0xE4 + at) = c;
+        STOCK_LOG(0x04) = at + 1;
+        STOCK_LOG(0x08) = at + 1;
+    }
+}
+#else
 static void arch_decomp_setup(void)
 {
     unsigned char tmp __attribute__((unused));
@@ -45,6 +76,7 @@ static inline void putc(int c)
     while (!(MT_UART_LSR & 0x20));    
     MT_UART_THR = c;        
 }
+#endif
 
 static inline void flush(void)
 {

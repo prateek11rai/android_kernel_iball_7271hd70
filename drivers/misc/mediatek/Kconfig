@@ -415,6 +415,14 @@ source "drivers/misc/mediatek/lens/Kconfig"
 #source "drivers/misc/mediatek/imgsensor/Kconfig"
 source "drivers/misc/mediatek/flashlight/Kconfig"
 
+config MTK_STOCK_SRAM_CONSOLE
+	bool "Keep the log where the stock kernel can read it"
+	default n
+	help
+	  Copies the kernel log to on-chip memory in the format of the stock
+	  Android 4.2 kernel, which shows it as /proc/last_kmsg after a reboot.
+	  A debugging aid for the first starts.
+
 config MTK_IMGSENSOR
 	bool "MediaTek camera sensors and image processor"
 	default n

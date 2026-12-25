@@ -53,6 +53,7 @@
 #include <asm/system_misc.h>
 #include <asm/traps.h>
 #include <asm/unwind.h>
+#include <mach/stock_sram_console.h>
 #include <asm/memblock.h>
 #include <asm/virt.h>
 
@@ -800,6 +801,7 @@ void __init setup_arch(char **cmdline_p)
 {
 	struct machine_desc *mdesc;
 
+	stock_sram_console_init();
 	setup_processor();
 	mdesc = setup_machine_fdt(__atags_pointer);
 	if (!mdesc)

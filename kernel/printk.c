@@ -47,6 +47,7 @@
 #include <linux/irq_work.h>
 #include <linux/utsname.h>
 #include <linux/mt_sched_mon.h>
+#include <mach/stock_sram_console.h>
 #include <linux/aee.h>
 
 #include <asm/uaccess.h>
@@ -1647,6 +1648,8 @@ asmlinkage int vprintk_emit(int facility, int level,
 #ifdef CONFIG_EARLY_PRINTK_DIRECT
 	printascii(text);
 #endif
+
+	stock_sram_log(text, text_len);
 
 	if (level == -1)
 		level = default_message_loglevel;
