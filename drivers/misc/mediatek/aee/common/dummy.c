@@ -117,6 +117,11 @@ __weak void aee_register_api(struct aee_kernel_api *aee_api)
 	return;
 }
 
+__weak void aee_kernel_wdt_kick_Powkey_api(const char *module, int msg)
+{
+	return;
+}
+
 __weak void aee_stop_nested_panic(struct pt_regs *regs)
 {
 	return;
