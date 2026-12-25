@@ -26,7 +26,7 @@
 #define MT8193_I2C_KHZ		400
 
 /* Selects the 26 MHz bus clock when high; muxed to its clock role while awake. */
-#define MT8193_BUS_SWITCH_GPIO	147
+#define MT8193_BUS_SWITCH_GPIO	(147 | 0x80000000)	/* the top bit marks a pin number */
 
 #define REG_PLLGP_ANACFG0	0x134c
 #define  PLLGP_PLL1_EN		BIT(31)
