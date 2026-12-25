@@ -139,7 +139,8 @@ static void lcm_get_params(LCM_PARAMS *params)
 	memset(params, 0, sizeof(*params));
 
 	params->type = LCM_TYPE_DPI;
-	params->ctrl = LCM_CTRL_SERIAL_DBI;
+	/* Stock says serial DBI, never uses it, and this kernel would start it too early. */
+	params->ctrl = LCM_CTRL_NONE;
 	params->width = FRAME_WIDTH;
 	params->height = FRAME_HEIGHT;
 
