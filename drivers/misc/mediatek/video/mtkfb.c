@@ -972,6 +972,9 @@ static int mtkfb_set_par(struct fb_info *fbi)
                            MTK_FB_FORMAT_ARGB8888 :
                            MTK_FB_FORMAT_ABGR8888;
         fb_layer.src_color_key = 0;
+        /* The format turns blending on: opaque, as in mtkfb_pan_display_impl(). */
+        fb_layer.alpha_enable = 1;
+        fb_layer.alpha = 0xFF;
         break;
 
     default :
