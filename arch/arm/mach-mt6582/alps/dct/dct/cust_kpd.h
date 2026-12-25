@@ -56,7 +56,7 @@
  */
 
 
-#define KPD_KEY_DEBOUNCE  1024      /* (val / 32) ms */
+#define KPD_KEY_DEBOUNCE  256       /* (val / 32) ms */
 #define KPD_PWRKEY_MAP    KEY_POWER
 #define MTK_PMIC_PWR_KEY    8
 
