@@ -26,6 +26,8 @@
 #include <mach/ext_wd_drv.h>
 
 #include <mach/wd_api.h>
+#include <mach/mtk_rtc.h>
+#include <linux/reboot.h>
 
 
 
@@ -759,6 +761,25 @@ static void spm_wdt_init(void)
 /*
  * init and exit function
  */
+/* A driver that hangs in its shutdown must not leave the tablet stuck: the
+ * hardware resets it 20 s after a restart began, into the slot asked for. */
+static int wdt_guard_restart(struct notifier_block *nb, unsigned long event, void *cmd)
+{
+	if (event != SYS_RESTART)
+		return NOTIFY_DONE;
+	if (cmd && !strcmp(cmd, "recovery"))
+		rtc_mark_recovery();
+	DRV_WriteReg32(MTK_WDT_MODE, DRV_Reg32(MTK_WDT_MODE) | MTK_WDT_MODE_KEY |
+		       MTK_WDT_MODE_AUTO_RESTART);
+	mtk_wdt_confirm_hwreboot();
+	return NOTIFY_DONE;
+}
+
+static struct notifier_block wdt_guard_nb = {
+	.notifier_call = wdt_guard_restart,
+	.priority = INT_MAX,
+};
+
 static int __init mtk_wdt_init(void)
 {
 
@@ -774,6 +795,7 @@ static int __init mtk_wdt_init(void)
 		printk("****[mtk_wdt_driver] Unable to register driver (%d)\n", ret);
 		return ret;
 	}
+	register_reboot_notifier(&wdt_guard_nb);
     printk("mtk_wdt_init ok\n");
 	return 0;	
 }
