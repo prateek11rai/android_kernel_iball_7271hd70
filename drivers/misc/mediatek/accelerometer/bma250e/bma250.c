@@ -640,6 +640,12 @@ static int BMA250_CheckDeviceID(struct i2c_client *client)
 		printk("BMA250E_CheckDeviceID %4xh pass!\n ", databuf[0]);
 		bma250_revesion = BMA250E;
 	}
+	else if (databuf[0]==BMA222E_FIXED_DEVID)
+	{
+		/* 8 bits, in the same upper registers: reads as 10 bits with zeros below */
+		printk("BMA222E_CheckDeviceID %4xh pass!\n ", databuf[0]);
+		bma250_revesion = BMA250;
+	}
 	else
 	{
 		printk("BMA250_CheckDeviceID %d fail!\n ", databuf[0]);

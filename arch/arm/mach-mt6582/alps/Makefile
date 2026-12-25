@@ -12,6 +12,10 @@ ifeq ($(CONFIG_MTK_KXCJK_1013_AUTO),y)
 obj-y   +=  accelerometer/kxcjk_1013_auto/
 endif
 
+ifeq ($(CONFIG_MTK_BMA250E),y)
+obj-y   +=  accelerometer/bma250e/
+endif
+
 ifeq ($(CONFIG_MTK_LIS3DH_AUTO),y)
 obj-y   +=  accelerometer/lis3dh_auto/
 endif
