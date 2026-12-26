@@ -504,6 +504,88 @@ void GC0329GammaSelect(kal_uint32 GammaLvl)
 }
 
 
+/* Values from iBall's own Android 4.4 kernel for this tablet. */
+static const kal_uint8 gc0329_start[][2] = {
+	{ 0xfe, 0x80 }, { 0xfe, 0x80 }, { 0xfc, 0x16 }, { 0xfc, 0x16 }, { 0xfc, 0x16 },
+	{ 0xfc, 0x16 }, { 0xfe, 0x00 }, { 0xf0, 0x07 }, { 0xf1, 0x01 }, { 0x73, 0x90 },
+	{ 0x74, 0x80 }, { 0x75, 0x80 }, { 0x76, 0x94 }, { 0x42, 0x00 }, { 0x77, 0x57 },
+	{ 0x78, 0x4d }, { 0x79, 0x45 }, { 0x0a, 0x02 }, { 0x0c, 0x02 }, { 0x17, 0x14 },
+	{ 0x19, 0x05 }, { 0x1b, 0x24 }, { 0x1c, 0x04 }, { 0x1e, 0x08 }, { 0x1f, 0x08 },
+	{ 0x20, 0x01 }, { 0x21, 0x48 }, { 0x22, 0xba }, { 0x23, 0x22 }, { 0x24, 0x03 },
+	{ 0x26, 0xf7 }, { 0x29, 0x00 }, { 0x32, 0x04 }, { 0x33, 0x20 }, { 0x34, 0x20 },
+	{ 0x35, 0x20 }, { 0x36, 0x20 }, { 0x40, 0xff }, { 0x41, 0x44 }, { 0x42, 0x7e },
+	{ 0x44, 0xa2 }, { 0x46, 0x02 }, { 0x4b, 0xca }, { 0x4d, 0x01 }, { 0x4f, 0x01 },
+	{ 0x70, 0x48 }, { 0x80, 0xe7 }, { 0x82, 0x55 }, { 0x83, 0x03 }, { 0x87, 0x4a },
+	{ 0x95, 0x52 }, { 0xbf, 0x06 }, { 0xc0, 0x14 }, { 0xc1, 0x27 }, { 0xc2, 0x3b },
+	{ 0xc3, 0x4f }, { 0xc4, 0x62 }, { 0xc5, 0x72 }, { 0xc6, 0x8d }, { 0xc7, 0xa4 },
+	{ 0xc8, 0xb8 }, { 0xc9, 0xc9 }, { 0xca, 0xd6 }, { 0xcb, 0xe0 }, { 0xcc, 0xe8 },
+	{ 0xcd, 0xf4 }, { 0xce, 0xfc }, { 0xcf, 0xff }, { 0xfe, 0x00 }, { 0xb3, 0x44 },
+	{ 0xb4, 0xfd }, { 0xb5, 0x02 }, { 0xb6, 0xfa }, { 0xb7, 0x48 }, { 0xb8, 0xf0 },
+	{ 0x50, 0x01 }, { 0xfe, 0x00 }, { 0xd1, 0x34 }, { 0xd2, 0x34 }, { 0xd3, 0x3e },
+	{ 0xdd, 0x54 }, { 0xfe, 0x01 }, { 0x10, 0x40 }, { 0x11, 0x21 }, { 0x12, 0x07 },
+	{ 0x13, 0x50 }, { 0x17, 0x88 }, { 0x21, 0xb0 }, { 0x22, 0x48 }, { 0x3c, 0x95 },
+	{ 0x3d, 0x50 }, { 0x3e, 0x48 }, { 0xfe, 0x01 }, { 0x06, 0x16 }, { 0x07, 0x06 },
+	{ 0x08, 0x98 }, { 0x09, 0xee }, { 0x50, 0xfc }, { 0x51, 0x20 }, { 0x52, 0x0b },
+	{ 0x53, 0x20 }, { 0x54, 0x40 }, { 0x55, 0x10 }, { 0x56, 0x20 }, { 0x58, 0xa0 },
+	{ 0x59, 0x28 }, { 0x5a, 0x02 }, { 0x5b, 0x63 }, { 0x5c, 0x34 }, { 0x5d, 0x73 },
+	{ 0x5e, 0x11 }, { 0x5f, 0x40 }, { 0x60, 0x40 }, { 0x61, 0xc8 }, { 0x62, 0xa0 },
+	{ 0x63, 0x40 }, { 0x64, 0x50 }, { 0x65, 0x98 }, { 0x66, 0xfa }, { 0x67, 0x70 },
+	{ 0x68, 0x58 }, { 0x69, 0x85 }, { 0x6a, 0x40 }, { 0x6b, 0x39 }, { 0x6c, 0x18 },
+	{ 0x6d, 0x28 }, { 0x6e, 0x41 }, { 0x70, 0x02 }, { 0x71, 0x00 }, { 0x72, 0x10 },
+	{ 0x73, 0x40 }, { 0x80, 0x60 }, { 0x81, 0x50 }, { 0x82, 0x42 }, { 0x83, 0x40 },
+	{ 0x84, 0x40 }, { 0x85, 0x40 }, { 0x74, 0x40 }, { 0x75, 0x58 }, { 0x76, 0x24 },
+	{ 0x77, 0x40 }, { 0x78, 0x20 }, { 0x79, 0x60 }, { 0x7a, 0x58 }, { 0x7b, 0x20 },
+	{ 0x7c, 0x30 }, { 0x7d, 0x35 }, { 0x7e, 0x10 }, { 0x7f, 0x08 }, { 0x9c, 0x00 },
+	{ 0x9d, 0x20 }, { 0xd0, 0x00 }, { 0xd2, 0x2c }, { 0xd3, 0x80 }, { 0xfe, 0x01 },
+	{ 0xa0, 0x00 }, { 0xa1, 0x3c }, { 0xa2, 0x50 }, { 0xa3, 0x00 }, { 0xa8, 0x0f },
+	{ 0xa9, 0x08 }, { 0xaa, 0x00 }, { 0xab, 0x04 }, { 0xac, 0x00 }, { 0xad, 0x07 },
+	{ 0xae, 0x0e }, { 0xaf, 0x00 }, { 0xb0, 0x00 }, { 0xb1, 0x09 }, { 0xb2, 0x00 },
+	{ 0xb3, 0x00 }, { 0xb4, 0x31 }, { 0xb5, 0x19 }, { 0xb6, 0x24 }, { 0xba, 0x3a },
+	{ 0xbb, 0x24 }, { 0xbc, 0x2a }, { 0xc0, 0x17 }, { 0xc1, 0x13 }, { 0xc2, 0x17 },
+	{ 0xc6, 0x21 }, { 0xc7, 0x1c }, { 0xc8, 0x1c }, { 0xb7, 0x00 }, { 0xb8, 0x00 },
+	{ 0xb9, 0x00 }, { 0xbd, 0x00 }, { 0xbe, 0x00 }, { 0xbf, 0x00 }, { 0xc3, 0x00 },
+	{ 0xc4, 0x00 }, { 0xc5, 0x00 }, { 0xc9, 0x00 }, { 0xca, 0x00 }, { 0xcb, 0x00 },
+	{ 0xa4, 0x00 }, { 0xa5, 0x00 }, { 0xa6, 0x00 }, { 0xa7, 0x00 }, { 0xfe, 0x00 },
+	{ 0x44, 0xa2 }, { 0xfe, 0x01 }, { 0x18, 0x22 }, { 0x21, 0xc0 }, { 0x06, 0x12 },
+	{ 0x08, 0x9c }, { 0x51, 0x28 }, { 0x52, 0x10 }, { 0x53, 0x20 }, { 0x54, 0x40 },
+	{ 0x55, 0x16 }, { 0x56, 0x30 }, { 0x58, 0x60 }, { 0x59, 0x08 }, { 0x5c, 0x35 },
+	{ 0x5d, 0x72 }, { 0x67, 0x80 }, { 0x68, 0x60 }, { 0x69, 0x90 }, { 0x6c, 0x30 },
+	{ 0x6d, 0x60 }, { 0x70, 0x10 }, { 0xfe, 0x00 }, { 0x9c, 0x0a }, { 0xa0, 0xaf },
+	{ 0xa2, 0xff }, { 0xa4, 0x60 }, { 0xa5, 0x31 }, { 0xa7, 0x35 }, { 0x42, 0xfe },
+	{ 0xd1, 0x34 }, { 0xd2, 0x34 }, { 0x1f, 0x08 }, { 0xfe, 0x00 }, { 0xbf, 0x0e },
+	{ 0xc0, 0x1c }, { 0xc1, 0x34 }, { 0xc2, 0x48 }, { 0xc3, 0x5a }, { 0xc4, 0x6b },
+	{ 0xc5, 0x7b }, { 0xc6, 0x95 }, { 0xc7, 0xab }, { 0xc8, 0xbf }, { 0xc9, 0xce },
+	{ 0xca, 0xd9 }, { 0xcb, 0xe4 }, { 0xcc, 0xec }, { 0xcd, 0xf7 }, { 0xce, 0xfd },
+	{ 0xcf, 0xff },
+};
+
+static const kal_uint8 gc0329_gamma_day[][2] = {
+	{ 0xbf, 0x0e }, { 0xc0, 0x1c }, { 0xc1, 0x34 }, { 0xc2, 0x48 }, { 0xc3, 0x5a },
+	{ 0xc4, 0x6b }, { 0xc5, 0x7b }, { 0xc6, 0x95 }, { 0xc7, 0xab }, { 0xc8, 0xbf },
+	{ 0xc9, 0xce }, { 0xca, 0xd9 }, { 0xcb, 0xe4 }, { 0xcc, 0xec }, { 0xcd, 0xf7 },
+	{ 0xce, 0xfd }, { 0xcf, 0xff },
+};
+
+static const kal_uint8 gc0329_60hz[][2] = {
+	{ 0x05, 0x02 }, { 0x06, 0x2c }, { 0x07, 0x00 }, { 0x08, 0x58 }, { 0xfe, 0x01 },
+	{ 0x29, 0x00 }, { 0x2a, 0x30 }, { 0x2b, 0x02 }, { 0x2c, 0x40 }, { 0x2d, 0x02 },
+	{ 0x2e, 0x40 }, { 0x2f, 0x02 }, { 0x30, 0xd0 }, { 0x31, 0x03 }, { 0x32, 0xc0 },
+};
+static const kal_uint8 gc0329_50hz[][2] = {
+	{ 0x05, 0x02 }, { 0x06, 0x2c }, { 0x07, 0x00 }, { 0x08, 0x58 }, { 0xfe, 0x01 },
+	{ 0x29, 0x00 }, { 0x2a, 0x30 }, { 0x2b, 0x02 }, { 0x2c, 0x40 }, { 0x2d, 0x02 },
+	{ 0x2e, 0xa0 }, { 0x2f, 0x03 }, { 0x30, 0x30 }, { 0x31, 0x04 }, { 0x32, 0x20 },
+	{ 0xfe, 0x00 },
+};
+
+static void GC0329_write_table(const kal_uint8 (*regs)[2], int count)
+{
+	int i;
+
+	for (i = 0; i < count; i++)
+		GC0329_write_cmos_sensor(regs[i][0], regs[i][1]);
+}
+
 /*************************************************************************
  * FUNCTION
  *	GC0329_NightMode
@@ -541,718 +623,18 @@ void GC0329NightMode(kal_bool bEnable)
 		else
 			GC0329_write_cmos_sensor(0x33, 0x20);
 		GC0329_write_cmos_sensor(0xfe, 0x00);
-		GC0329GammaSelect(GC0329_RGB_Gamma_m6);
+		GC0329_write_table(gc0329_gamma_day, ARRAY_SIZE(gc0329_gamma_day));
 		GC0329_NIGHT_MODE = KAL_FALSE;
 	}
 } /* GC0329_NightMode */
 
-/*************************************************************************
-* FUNCTION
-*	GC0329_Sensor_Init
-*
-* DESCRIPTION
-*	This function apply all of the initial setting to sensor.
-*
-* PARAMETERS
-*	None
-*
-* RETURNS
-*	None
-*
-*************************************************************************/
 void GC0329_Sensor_Init(void)
 {
-	GC0329_write_cmos_sensor(0xfe, 0x80);
-	GC0329_write_cmos_sensor(0xfe, 0x80);
-	GC0329_write_cmos_sensor(0xfc, 0x16);
-	GC0329_write_cmos_sensor(0xfc, 0x16);
-	GC0329_write_cmos_sensor(0xfc, 0x16);
-	GC0329_write_cmos_sensor(0xfc, 0x16);
-	GC0329_SET_PAGE0;
-	GC0329_write_cmos_sensor(0xf0, 0x07);
-	GC0329_write_cmos_sensor(0xf1, 0x01);
-
-	GC0329_write_cmos_sensor(0x73, 0x90);
-	GC0329_write_cmos_sensor(0x74, 0x80);
-	GC0329_write_cmos_sensor(0x75, 0x80);
-	GC0329_write_cmos_sensor(0x76, 0x94);
-
-	GC0329_write_cmos_sensor(0x42, 0x00);
-	GC0329_write_cmos_sensor(0x77, 0x57);
-	GC0329_write_cmos_sensor(0x78, 0x4d);
-	GC0329_write_cmos_sensor(0x79, 0x45);
-	//GC0329_write_cmos_sensor(0x42, 0xfc);
-
-	////////////////////analog////////////////////
-	GC0329_write_cmos_sensor(0x0a, 0x02);
-	GC0329_write_cmos_sensor(0x0c, 0x02);
-	GC0329_write_cmos_sensor(0x17, 0x14); // 16   lanking 20120423  mirror setting
-	GC0329_write_cmos_sensor(0x19, 0x05);
-	GC0329_write_cmos_sensor(0x1b, 0x24);
-	GC0329_write_cmos_sensor(0x1c, 0x04);
-	GC0329_write_cmos_sensor(0x1e, 0x08);
-	GC0329_write_cmos_sensor(0x1f, 0x08); // c0  20120720//c8
-	GC0329_write_cmos_sensor(0x20, 0x00);
-	GC0329_write_cmos_sensor(0x21, 0x48);
-	GC0329_write_cmos_sensor(0x22, 0xba); //  ba  20120720
-	GC0329_write_cmos_sensor(0x23, 0x22);
-	GC0329_write_cmos_sensor(0x24, 0x16);
-
-	////////////////////blk////////////////////
-	GC0329_write_cmos_sensor(0x26, 0xf7); 
-	GC0329_write_cmos_sensor(0x28, 0x7f); 
-	GC0329_write_cmos_sensor(0x29, 0x00); 
-	GC0329_write_cmos_sensor(0x32, 0x04);
-	GC0329_write_cmos_sensor(0x33, 0x20);
-	GC0329_write_cmos_sensor(0x34, 0x20);
-	GC0329_write_cmos_sensor(0x35, 0x20);
-	GC0329_write_cmos_sensor(0x36, 0x20);
-
-	////////////////////ISP BLOCK ENABL////////////////////
-	GC0329_write_cmos_sensor(0x40, 0xff);
-	GC0329_write_cmos_sensor(0x41, 0x44);
-	GC0329_write_cmos_sensor(0x42, 0x7e);
-	GC0329_write_cmos_sensor(0x44, 0xa0);
-	GC0329_write_cmos_sensor(0x46, 0x02);
-	GC0329_write_cmos_sensor(0x4b, 0xca);
-	GC0329_write_cmos_sensor(0x4d, 0x01);
-	GC0329_write_cmos_sensor(0x4f, 0x01);
-	GC0329_write_cmos_sensor(0x70, 0x48);
-
-	//GC0329_write_cmos_sensor(0xb0, 0x00);
-	//GC0329_write_cmos_sensor(0xbc, 0x00);
-	//GC0329_write_cmos_sensor(0xbd, 0x00);
-	//GC0329_write_cmos_sensor(0xbe, 0x00);
-	////////////////////DNDD////////////////////
-	GC0329_write_cmos_sensor(0x80, 0xe7); 
-	GC0329_write_cmos_sensor(0x82, 0x5f); //55
-	GC0329_write_cmos_sensor(0x83, 0x02);  // add by lanking 20120423
-	GC0329_write_cmos_sensor(0x87, 0x4a);
-
-	////////////////////INTPEE////////////////////
-	GC0329_write_cmos_sensor(0x95, 0x43);//54
-	GC0329_write_cmos_sensor(0xd3, 0x38);
-	GC0329_write_cmos_sensor(0x3b, 0x04);
-	GC0329_write_cmos_sensor(0x3c, 0x04);
-	GC0329_write_cmos_sensor(0x3d, 0x04);
-	GC0329_write_cmos_sensor(0x3e, 0x04);
-	
-
-	////////////////////ASDE////////////////////
-	//GC0329_SET_PAGE1;
-	//GC0329_write_cmos_sensor(0x18, 0x22);
-	//GC0329_SET_PAGE0;
-	//GC0329_write_cmos_sensor(0x9c, 0x0a);
-	//GC0329_write_cmos_sensor(0xa0, 0xaf);
-	//GC0329_write_cmos_sensor(0xa2, 0xff);
-	//GC0329_write_cmos_sensor(0xa4, 0x50);
-	//GC0329_write_cmos_sensor(0xa5, 0x21);
-	//GC0329_write_cmos_sensor(0xa7, 0x35);
-
-	////////////////////RGB gamma////////////////////
-	//RGB gamma m4'
-			GC0329_write_cmos_sensor(0xBF, 0x14);
-			GC0329_write_cmos_sensor(0xc0, 0x28);
-			GC0329_write_cmos_sensor(0xc1, 0x44);
-			GC0329_write_cmos_sensor(0xc2, 0x5D);
-			GC0329_write_cmos_sensor(0xc3, 0x72);
-			GC0329_write_cmos_sensor(0xc4, 0x86);
-			GC0329_write_cmos_sensor(0xc5, 0x95);
-			GC0329_write_cmos_sensor(0xc6, 0xB1);
-			GC0329_write_cmos_sensor(0xc7, 0xC6);
-			GC0329_write_cmos_sensor(0xc8, 0xD5);
-			GC0329_write_cmos_sensor(0xc9, 0xE1);
-			GC0329_write_cmos_sensor(0xcA, 0xEA);
-			GC0329_write_cmos_sensor(0xcB, 0xF1);
-			GC0329_write_cmos_sensor(0xcC, 0xF5);
-			GC0329_write_cmos_sensor(0xcD, 0xFB);
-			GC0329_write_cmos_sensor(0xcE, 0xFE);
-	GC0329_write_cmos_sensor(0xcF, 0xFF);
-
-	//////////////////CC///////////////////
-	GC0329_SET_PAGE0;
-
-	GC0329_write_cmos_sensor(0xb3, 0x44);
-	GC0329_write_cmos_sensor(0xb4, 0xfd);
-	GC0329_write_cmos_sensor(0xb5, 0x02);
-	GC0329_write_cmos_sensor(0xb6, 0xfa);
-	GC0329_write_cmos_sensor(0xb7, 0x48);
-	GC0329_write_cmos_sensor(0xb8, 0xf0);
-
-	// crop 						   
-	GC0329_write_cmos_sensor(0x50, 0x01);
-
-	////////////////////YCP////////////////////
-	GC0329_SET_PAGE0;
-	GC0329_write_cmos_sensor(0xd1, 0x30);
-	GC0329_write_cmos_sensor(0xd2, 0x30);
-	GC0329_write_cmos_sensor(0xdd, 0x54);
-
-	////////////////////AEC////////////////////
-	GC0329_SET_PAGE1;
-	GC0329_write_cmos_sensor(0x10, 0x40);
-	GC0329_write_cmos_sensor(0x11, 0x21);
-	GC0329_write_cmos_sensor(0x12, 0x07);
-	GC0329_write_cmos_sensor(0x13, 0x50);
-	GC0329_write_cmos_sensor(0x17, 0x88);
-	GC0329_write_cmos_sensor(0x21, 0xb0);
-	GC0329_write_cmos_sensor(0x22, 0x48);
-	GC0329_write_cmos_sensor(0x3c, 0x95);
-	GC0329_write_cmos_sensor(0x3d, 0x50);
-	GC0329_write_cmos_sensor(0x3e, 0x48); 
-
-
-			GC0329_SET_PAGE0;
-			GC0329_write_cmos_sensor(0x05, 0x01); 	
-			GC0329_write_cmos_sensor(0x06, 0x32); 
-			GC0329_write_cmos_sensor(0x07, 0x00);
-			GC0329_write_cmos_sensor(0x08, 0x70);
-			
-			GC0329_SET_PAGE1;
-			GC0329_write_cmos_sensor(0x29, 0x00);   //anti-flicker step [11:8]
-			GC0329_write_cmos_sensor(0x2a, 0x3c);   //anti-flicker step [7:0]
-			
-			GC0329_write_cmos_sensor(0x2b, 0x02);   //exp level 0  14.28fps
-			GC0329_write_cmos_sensor(0x2c, 0x58); 
-			GC0329_write_cmos_sensor(0x2d, 0x02);   //exp level 1  12.50fps
-			GC0329_write_cmos_sensor(0x2e, 0xd0); 
-			GC0329_write_cmos_sensor(0x2f, 0x03);   //exp level 2  10.00fps
-			GC0329_write_cmos_sensor(0x30, 0xc0); 
-			GC0329_write_cmos_sensor(0x31, 0x04);   //exp level 3  7.14fps
-			GC0329_write_cmos_sensor(0x32, 0xb0); 
-			GC0329_SET_PAGE0;
-
-	////////////////////AWB////////////////////
-	GC0329_SET_PAGE1;
-	GC0329_write_cmos_sensor(0x06, 0x16);
-	GC0329_write_cmos_sensor(0x07, 0x06);
-	GC0329_write_cmos_sensor(0x08, 0x98);
-	GC0329_write_cmos_sensor(0x09, 0xee);
-	GC0329_write_cmos_sensor(0x50, 0xfc);
-	GC0329_write_cmos_sensor(0x51, 0x18);//20
-	GC0329_write_cmos_sensor(0x52, 0x0b);
-	GC0329_write_cmos_sensor(0x53, 0x1d);//20
-	GC0329_write_cmos_sensor(0x54, 0x35);//40
-	GC0329_write_cmos_sensor(0x55, 0x10);
-	GC0329_write_cmos_sensor(0x56, 0x20);
-	//GC0329_write_cmos_sensor(0x57, 0x40);
-	GC0329_write_cmos_sensor(0x58, 0xa0);
-	GC0329_write_cmos_sensor(0x59, 0x28);
-	GC0329_write_cmos_sensor(0x5a, 0x02);
-	GC0329_write_cmos_sensor(0x5b, 0x63);
-	GC0329_write_cmos_sensor(0x5c, 0x34);
-	GC0329_write_cmos_sensor(0x5d, 0x73);
-	GC0329_write_cmos_sensor(0x5e, 0x11);
-	GC0329_write_cmos_sensor(0x5f, 0x40);
-	GC0329_write_cmos_sensor(0x60, 0x40);
-	GC0329_write_cmos_sensor(0x61, 0xc8);
-	GC0329_write_cmos_sensor(0x62, 0xa0);
-	GC0329_write_cmos_sensor(0x63, 0x40);
-	GC0329_write_cmos_sensor(0x64, 0x50);
-	GC0329_write_cmos_sensor(0x65, 0x98);
-	GC0329_write_cmos_sensor(0x66, 0xfa);
-	GC0329_write_cmos_sensor(0x67, 0x70);
-	GC0329_write_cmos_sensor(0x68, 0x58);
-	GC0329_write_cmos_sensor(0x69, 0x85);
-	GC0329_write_cmos_sensor(0x6a, 0x40);
-	GC0329_write_cmos_sensor(0x6b, 0x39);
-	GC0329_write_cmos_sensor(0x6c, 0x18);
-	GC0329_write_cmos_sensor(0x6d, 0x28);
-	GC0329_write_cmos_sensor(0x6e, 0x41);
-	GC0329_write_cmos_sensor(0x70, 0x02);
-	GC0329_write_cmos_sensor(0x71, 0x00);
-	GC0329_write_cmos_sensor(0x72, 0x10);
-	GC0329_write_cmos_sensor(0x73, 0x40);
-
-	//GC0329_write_cmos_sensor(0x74, 0x32);
-	//GC0329_write_cmos_sensor(0x75, 0x40);
-	//GC0329_write_cmos_sensor(0x76, 0x30);
-	//GC0329_write_cmos_sensor(0x77, 0x48);
-	//GC0329_write_cmos_sensor(0x7a, 0x50);
-	//GC0329_write_cmos_sensor(0x7b, 0x20); 
-
-	GC0329_write_cmos_sensor(0x80, 0x60);
-	GC0329_write_cmos_sensor(0x81, 0x50);
-	GC0329_write_cmos_sensor(0x82, 0x42);
-	GC0329_write_cmos_sensor(0x83, 0x40);
-	GC0329_write_cmos_sensor(0x84, 0x40);
-	GC0329_write_cmos_sensor(0x85, 0x40);
-
-	GC0329_write_cmos_sensor(0x74, 0x40);
-	GC0329_write_cmos_sensor(0x75, 0x58);
-	GC0329_write_cmos_sensor(0x76, 0x24);
-	GC0329_write_cmos_sensor(0x77, 0x40);
-	GC0329_write_cmos_sensor(0x78, 0x20);
-	GC0329_write_cmos_sensor(0x79, 0x60);
-	GC0329_write_cmos_sensor(0x7a, 0x58);
-	GC0329_write_cmos_sensor(0x7b, 0x20);
-	GC0329_write_cmos_sensor(0x7c, 0x30);
-	GC0329_write_cmos_sensor(0x7d, 0x35);
-	GC0329_write_cmos_sensor(0x7e, 0x10);
-	GC0329_write_cmos_sensor(0x7f, 0x08);
-
-	////////////////////ABS////////////////////
-	GC0329_write_cmos_sensor(0x9c, 0x02); 
-	GC0329_write_cmos_sensor(0x9d, 0x20);
-	//GC0329_write_cmos_sensor(0x9f, 0x40);	
-
-	////////////////////CC-AWB////////////////////
-	GC0329_write_cmos_sensor(0xd0, 0x00);
-	GC0329_write_cmos_sensor(0xd2, 0x2c);
-	GC0329_write_cmos_sensor(0xd3, 0x80); 
-
-	////////////////////LSC///////////////////
-	GC0329_SET_PAGE1;
-	GC0329_write_cmos_sensor(0xa0, 0x00);
-	GC0329_write_cmos_sensor(0xa1, 0x3c);
-	GC0329_write_cmos_sensor(0xa2, 0x50);
-	GC0329_write_cmos_sensor(0xa3, 0x00);
-	GC0329_write_cmos_sensor(0xa8, 0x0f);
-	GC0329_write_cmos_sensor(0xa9, 0x08);
-	GC0329_write_cmos_sensor(0xaa, 0x00);
-	GC0329_write_cmos_sensor(0xab, 0x04);
-	GC0329_write_cmos_sensor(0xac, 0x00);
-	GC0329_write_cmos_sensor(0xad, 0x07);
-	GC0329_write_cmos_sensor(0xae, 0x0e);
-	GC0329_write_cmos_sensor(0xaf, 0x00);
-	GC0329_write_cmos_sensor(0xb0, 0x00);
-	GC0329_write_cmos_sensor(0xb1, 0x09);
-	GC0329_write_cmos_sensor(0xb2, 0x00);
-	GC0329_write_cmos_sensor(0xb3, 0x00);
-	GC0329_write_cmos_sensor(0xb4, 0x31);
-	GC0329_write_cmos_sensor(0xb5, 0x19);
-	GC0329_write_cmos_sensor(0xb6, 0x24);
-	GC0329_write_cmos_sensor(0xba, 0x3a);
-	GC0329_write_cmos_sensor(0xbb, 0x24);
-	GC0329_write_cmos_sensor(0xbc, 0x2a);
-	GC0329_write_cmos_sensor(0xc0, 0x17);
-	GC0329_write_cmos_sensor(0xc1, 0x13);
-	GC0329_write_cmos_sensor(0xc2, 0x17);
-	GC0329_write_cmos_sensor(0xc6, 0x21);
-	GC0329_write_cmos_sensor(0xc7, 0x1c);
-	GC0329_write_cmos_sensor(0xc8, 0x1c);
-	GC0329_write_cmos_sensor(0xb7, 0x00);
-	GC0329_write_cmos_sensor(0xb8, 0x00);
-	GC0329_write_cmos_sensor(0xb9, 0x00);
-	GC0329_write_cmos_sensor(0xbd, 0x00);
-	GC0329_write_cmos_sensor(0xbe, 0x00);
-	GC0329_write_cmos_sensor(0xbf, 0x00);
-	GC0329_write_cmos_sensor(0xc3, 0x00);
-	GC0329_write_cmos_sensor(0xc4, 0x00);
-	GC0329_write_cmos_sensor(0xc5, 0x00);
-	GC0329_write_cmos_sensor(0xc9, 0x00);
-	GC0329_write_cmos_sensor(0xca, 0x00);
-	GC0329_write_cmos_sensor(0xcb, 0x00);
-	GC0329_write_cmos_sensor(0xa4, 0x00);
-	GC0329_write_cmos_sensor(0xa5, 0x00);
-	GC0329_write_cmos_sensor(0xa6, 0x00);
-	GC0329_write_cmos_sensor(0xa7, 0x00);
-	GC0329_SET_PAGE0;	
-
-	////////////////////asde ///////////////////
-	//GC0329_write_cmos_sensor(0xa0, 0xaf);
-	//GC0329_write_cmos_sensor(0xa2, 0xff);
-
-	GC0329_write_cmos_sensor(0x44, 0xa2); //a2
-
+	GC0329_write_table(gc0329_start, ARRAY_SIZE(gc0329_start));
 }
 
 
-/*************************************************************************
-* FUNCTION
-*	GC329_Lens_Select
-*
-* DESCRIPTION
-*	This function is served for FAE to select the appropriate lens parameter.
-*
-* PARAMETERS
-*	None
-*
-* RETURNS
-*	None
-*
-* GLOBALS AFFECTED
-*
-*************************************************************************/
-void GC0329_Lens_Select(kal_uint8 Lens_Tag)
-{
-	switch(Lens_Tag)
-	{
-		case CHT_806C_2:
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x00);
-			GC0329_write_cmos_sensor(0xa6, 0x00);
-			GC0329_write_cmos_sensor(0xa7, 0x04);
-			
-			GC0329_write_cmos_sensor(0xa8, 0x0f);
-			GC0329_write_cmos_sensor(0xa9, 0x08);
-			GC0329_write_cmos_sensor(0xaa, 0x00);
-			GC0329_write_cmos_sensor(0xab, 0x04);
-			GC0329_write_cmos_sensor(0xac, 0x00);
-			GC0329_write_cmos_sensor(0xad, 0x07);
-			GC0329_write_cmos_sensor(0xae, 0x0e);
-			GC0329_write_cmos_sensor(0xaf, 0x00);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x09);
-			GC0329_write_cmos_sensor(0xb2, 0x00);
-			GC0329_write_cmos_sensor(0xb3, 0x00);
 
-			GC0329_write_cmos_sensor(0xb4, 0x30);
-			GC0329_write_cmos_sensor(0xb5, 0x19);
-			GC0329_write_cmos_sensor(0xb6, 0x21);
-			GC0329_write_cmos_sensor(0xba, 0x3e);
-			GC0329_write_cmos_sensor(0xbb, 0x26);
-			GC0329_write_cmos_sensor(0xbc, 0x2f);
-			GC0329_write_cmos_sensor(0xc0, 0x15);
-			GC0329_write_cmos_sensor(0xc1, 0x11);
-			GC0329_write_cmos_sensor(0xc2, 0x15);
-			GC0329_write_cmos_sensor(0xc6, 0x1f);
-			GC0329_write_cmos_sensor(0xc7, 0x16);
-			GC0329_write_cmos_sensor(0xc8, 0x16);
-
-			GC0329_write_cmos_sensor(0xb7, 0x00);
-			GC0329_write_cmos_sensor(0xb8, 0x00);
-			GC0329_write_cmos_sensor(0xb9, 0x00);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x00);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x00);
-			GC0329_write_cmos_sensor(0xc9, 0x0d);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x00);
-			
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-
-		case CHT_808C_2:
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x02);
-			GC0329_write_cmos_sensor(0xa6, 0x00);
-			GC0329_write_cmos_sensor(0xa7, 0x00);
-
-			GC0329_write_cmos_sensor(0xa8, 0x0c);
-			GC0329_write_cmos_sensor(0xa9, 0x03);
-			GC0329_write_cmos_sensor(0xaa, 0x00);
-			GC0329_write_cmos_sensor(0xab, 0x05);
-			GC0329_write_cmos_sensor(0xac, 0x01);
-			GC0329_write_cmos_sensor(0xad, 0x07);
-			GC0329_write_cmos_sensor(0xae, 0x0e);
-			GC0329_write_cmos_sensor(0xaf, 0x00);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x08);
-			GC0329_write_cmos_sensor(0xb2, 0x02);
-			GC0329_write_cmos_sensor(0xb3, 0x00);
-
-			GC0329_write_cmos_sensor(0xb4, 0x30);
-			GC0329_write_cmos_sensor(0xb5, 0x0f);
-			GC0329_write_cmos_sensor(0xb6, 0x16);
-			GC0329_write_cmos_sensor(0xba, 0x44);
-			GC0329_write_cmos_sensor(0xbb, 0x24);
-			GC0329_write_cmos_sensor(0xbc, 0x2a);
-			GC0329_write_cmos_sensor(0xc0, 0x13);
-			GC0329_write_cmos_sensor(0xc1, 0x0e);
-			GC0329_write_cmos_sensor(0xc2, 0x11);
-			GC0329_write_cmos_sensor(0xc6, 0x28);
-			GC0329_write_cmos_sensor(0xc7, 0x21);
-			GC0329_write_cmos_sensor(0xc8, 0x20);
-
-			GC0329_write_cmos_sensor(0xb7, 0x00);
-			GC0329_write_cmos_sensor(0xb8, 0x00);
-			GC0329_write_cmos_sensor(0xb9, 0x01);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x00);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x00);
-			GC0329_write_cmos_sensor(0xc9, 0x00);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x00);
-
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-			
-		case LY_982A_H114:
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x00);
-			GC0329_write_cmos_sensor(0xa6, 0x00);
-			GC0329_write_cmos_sensor(0xa7, 0x00);
-
-			GC0329_write_cmos_sensor(0xa8, 0x0c);
-			GC0329_write_cmos_sensor(0xa9, 0x06);
-			GC0329_write_cmos_sensor(0xaa, 0x02);
-			GC0329_write_cmos_sensor(0xab, 0x13);
-			GC0329_write_cmos_sensor(0xac, 0x06);
-			GC0329_write_cmos_sensor(0xad, 0x05);
-			GC0329_write_cmos_sensor(0xae, 0x0b);
-			GC0329_write_cmos_sensor(0xaf, 0x03);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x08);
-			GC0329_write_cmos_sensor(0xb2, 0x01);
-			GC0329_write_cmos_sensor(0xb3, 0x00);
-
-			GC0329_write_cmos_sensor(0xb4, 0x34);
-			GC0329_write_cmos_sensor(0xb5, 0x29);
-			GC0329_write_cmos_sensor(0xb6, 0x2e);
-			GC0329_write_cmos_sensor(0xba, 0x30);
-			GC0329_write_cmos_sensor(0xbb, 0x24);
-			GC0329_write_cmos_sensor(0xbc, 0x28);
-			GC0329_write_cmos_sensor(0xc0, 0x1c);
-			GC0329_write_cmos_sensor(0xc1, 0x19);
-			GC0329_write_cmos_sensor(0xc2, 0x19);
-			GC0329_write_cmos_sensor(0xc6, 0x1a);
-			GC0329_write_cmos_sensor(0xc7, 0x19);
-			GC0329_write_cmos_sensor(0xc8, 0x1b);
-
-			GC0329_write_cmos_sensor(0xb7, 0x01);
-			GC0329_write_cmos_sensor(0xb8, 0x01);
-			GC0329_write_cmos_sensor(0xb9, 0x00);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x00);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x03);
-			GC0329_write_cmos_sensor(0xc9, 0x00);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x00);
-
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-
-		case XY_046A:
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x00);
-			GC0329_write_cmos_sensor(0xa6, 0x10);
-			GC0329_write_cmos_sensor(0xa7, 0x00);
-
-			GC0329_write_cmos_sensor(0xa8, 0x11);
-			GC0329_write_cmos_sensor(0xa9, 0x0a);
-			GC0329_write_cmos_sensor(0xaa, 0x05);
-			GC0329_write_cmos_sensor(0xab, 0x04);
-			GC0329_write_cmos_sensor(0xac, 0x03);
-			GC0329_write_cmos_sensor(0xad, 0x00);
-			GC0329_write_cmos_sensor(0xae, 0x08);
-			GC0329_write_cmos_sensor(0xaf, 0x01);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x09);
-			GC0329_write_cmos_sensor(0xb2, 0x02);
-			GC0329_write_cmos_sensor(0xb3, 0x03);
-
-			GC0329_write_cmos_sensor(0xb4, 0x2e);
-			GC0329_write_cmos_sensor(0xb5, 0x16);
-			GC0329_write_cmos_sensor(0xb6, 0x24);
-			GC0329_write_cmos_sensor(0xba, 0x3a);
-			GC0329_write_cmos_sensor(0xbb, 0x1e);
-			GC0329_write_cmos_sensor(0xbc, 0x24);
-			GC0329_write_cmos_sensor(0xc0, 0x09);
-			GC0329_write_cmos_sensor(0xc1, 0x02);
-			GC0329_write_cmos_sensor(0xc2, 0x06);
-			GC0329_write_cmos_sensor(0xc6, 0x25);
-			GC0329_write_cmos_sensor(0xc7, 0x21);
-			GC0329_write_cmos_sensor(0xc8, 0x23);
-
-			GC0329_write_cmos_sensor(0xb7, 0x00);
-			GC0329_write_cmos_sensor(0xb8, 0x00);
-			GC0329_write_cmos_sensor(0xb9, 0x0f);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x00);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x00);
-			GC0329_write_cmos_sensor(0xc9, 0x00);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x00);
-
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-
-		case XY_0620:
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x00);
-			GC0329_write_cmos_sensor(0xa6, 0x00);
-			GC0329_write_cmos_sensor(0xa7, 0x00);
-
-			GC0329_write_cmos_sensor(0xa8, 0x0f);
-			GC0329_write_cmos_sensor(0xa9, 0x06);
-			GC0329_write_cmos_sensor(0xaa, 0x00);
-			GC0329_write_cmos_sensor(0xab, 0x07);
-			GC0329_write_cmos_sensor(0xac, 0x05);
-			GC0329_write_cmos_sensor(0xad, 0x08);
-			GC0329_write_cmos_sensor(0xae, 0x13);
-			GC0329_write_cmos_sensor(0xaf, 0x06);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x06);
-			GC0329_write_cmos_sensor(0xb2, 0x01);
-			GC0329_write_cmos_sensor(0xb3, 0x04);
-
-			GC0329_write_cmos_sensor(0xb4, 0x2d);
-			GC0329_write_cmos_sensor(0xb5, 0x18);
-			GC0329_write_cmos_sensor(0xb6, 0x22);
-			GC0329_write_cmos_sensor(0xba, 0x45);
-			GC0329_write_cmos_sensor(0xbb, 0x2d);
-			GC0329_write_cmos_sensor(0xbc, 0x34);
-			GC0329_write_cmos_sensor(0xc0, 0x16);
-			GC0329_write_cmos_sensor(0xc1, 0x13);
-			GC0329_write_cmos_sensor(0xc2, 0x19);
-			GC0329_write_cmos_sensor(0xc6, 0x21);
-			GC0329_write_cmos_sensor(0xc7, 0x1c);
-			GC0329_write_cmos_sensor(0xc8, 0x18);
-
-			GC0329_write_cmos_sensor(0xb7, 0x00);
-			GC0329_write_cmos_sensor(0xb8, 0x00);
-			GC0329_write_cmos_sensor(0xb9, 0x00);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x08);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x01);
-			GC0329_write_cmos_sensor(0xc9, 0x00);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x10);
-
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-
-		case XY_078V: 
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x00);
-			GC0329_write_cmos_sensor(0xa6, 0x00);
-			GC0329_write_cmos_sensor(0xa7, 0x00);
-
-			GC0329_write_cmos_sensor(0xa8, 0x14);
-			GC0329_write_cmos_sensor(0xa9, 0x08);
-			GC0329_write_cmos_sensor(0xaa, 0x0a);
-			GC0329_write_cmos_sensor(0xab, 0x11);
-			GC0329_write_cmos_sensor(0xac, 0x05);
-			GC0329_write_cmos_sensor(0xad, 0x07);
-			GC0329_write_cmos_sensor(0xae, 0x0b);
-			GC0329_write_cmos_sensor(0xaf, 0x03);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x09);
-			GC0329_write_cmos_sensor(0xb2, 0x04);
-			GC0329_write_cmos_sensor(0xb3, 0x01);
-
-			GC0329_write_cmos_sensor(0xb4, 0x2f);
-			GC0329_write_cmos_sensor(0xb5, 0x2a);
-			GC0329_write_cmos_sensor(0xb6, 0x2c);
-			GC0329_write_cmos_sensor(0xba, 0x3a);
-			GC0329_write_cmos_sensor(0xbb, 0x2b);
-			GC0329_write_cmos_sensor(0xbc, 0x32);
-			GC0329_write_cmos_sensor(0xc0, 0x1b);
-			GC0329_write_cmos_sensor(0xc1, 0x18);
-			GC0329_write_cmos_sensor(0xc2, 0x1a);
-			GC0329_write_cmos_sensor(0xc6, 0x12);
-			GC0329_write_cmos_sensor(0xc7, 0x10);
-			GC0329_write_cmos_sensor(0xc8, 0x12);
-
-			GC0329_write_cmos_sensor(0xb7, 0x0a);
-			GC0329_write_cmos_sensor(0xb8, 0x00);
-			GC0329_write_cmos_sensor(0xb9, 0x00);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x00);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x00);
-			GC0329_write_cmos_sensor(0xc9, 0x0d);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x00);
-
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-
-		case YG1001A_F:
-			GC0329_write_cmos_sensor(0xfe, 0x01);
-			GC0329_write_cmos_sensor(0xa0, 0x00);
-			GC0329_write_cmos_sensor(0xa1, 0x3c);
-			GC0329_write_cmos_sensor(0xa2, 0x50);
-			GC0329_write_cmos_sensor(0xa3, 0x00);
-			GC0329_write_cmos_sensor(0xa4, 0x00);
-			GC0329_write_cmos_sensor(0xa5, 0x00);
-			GC0329_write_cmos_sensor(0xa6, 0x00);
-			GC0329_write_cmos_sensor(0xa7, 0x00);
-
-			GC0329_write_cmos_sensor(0xa8, 0x0e);
-			GC0329_write_cmos_sensor(0xa9, 0x05);
-			GC0329_write_cmos_sensor(0xaa, 0x01);
-			GC0329_write_cmos_sensor(0xab, 0x07);
-			GC0329_write_cmos_sensor(0xac, 0x00);
-			GC0329_write_cmos_sensor(0xad, 0x07);
-			GC0329_write_cmos_sensor(0xae, 0x0e);
-			GC0329_write_cmos_sensor(0xaf, 0x02);
-			GC0329_write_cmos_sensor(0xb0, 0x00);
-			GC0329_write_cmos_sensor(0xb1, 0x0d);
-			GC0329_write_cmos_sensor(0xb2, 0x00);
-			GC0329_write_cmos_sensor(0xb3, 0x00);
-
-			GC0329_write_cmos_sensor(0xb4, 0x2a);
-			GC0329_write_cmos_sensor(0xb5, 0x0f);
-			GC0329_write_cmos_sensor(0xb6, 0x14);
-			GC0329_write_cmos_sensor(0xba, 0x40);
-			GC0329_write_cmos_sensor(0xbb, 0x26);
-			GC0329_write_cmos_sensor(0xbc, 0x2a);
-			GC0329_write_cmos_sensor(0xc0, 0x0e);
-			GC0329_write_cmos_sensor(0xc1, 0x0a);
-			GC0329_write_cmos_sensor(0xc2, 0x0d);
-			GC0329_write_cmos_sensor(0xc6, 0x27);
-			GC0329_write_cmos_sensor(0xc7, 0x20);
-			GC0329_write_cmos_sensor(0xc8, 0x1f);
-
-			GC0329_write_cmos_sensor(0xb7, 0x00);
-			GC0329_write_cmos_sensor(0xb8, 0x00);
-			GC0329_write_cmos_sensor(0xb9, 0x00);
-			GC0329_write_cmos_sensor(0xbd, 0x00);
-			GC0329_write_cmos_sensor(0xbe, 0x00);
-			GC0329_write_cmos_sensor(0xbf, 0x00);
-			GC0329_write_cmos_sensor(0xc3, 0x00);
-			GC0329_write_cmos_sensor(0xc4, 0x00);
-			GC0329_write_cmos_sensor(0xc5, 0x00);
-			GC0329_write_cmos_sensor(0xc9, 0x00);
-			GC0329_write_cmos_sensor(0xca, 0x00);
-			GC0329_write_cmos_sensor(0xcb, 0x00);
-
-			GC0329_write_cmos_sensor(0xfe, 0x00);
-			break;
-
-		default:
-			break;
-	}
-}
 
 
 
@@ -1295,66 +677,7 @@ UINT32 GC0329GetSensorID(UINT32 *sensorID)
 
 
 
-/*************************************************************************
-* FUNCTION
-*	GC0329_Write_More_Registers
-*
-* DESCRIPTION
-*	This function is served for FAE to modify the necessary Init Regs. Do not modify the regs
-*     in init_GC0329() directly.
-*
-* PARAMETERS
-*	None
-*
-* RETURNS
-*	None
-*
-* GLOBALS AFFECTED
-*
-*************************************************************************/
-void GC0329_Write_More_Registers(void)
-{
-	////////////20120427/////////////////////////
-	GC0329_write_cmos_sensor(0xfe,0x01); 																																
-	GC0329_write_cmos_sensor(0x18,0x22); 																																
-	GC0329_write_cmos_sensor(0x21,0xc0); 																																
-	GC0329_write_cmos_sensor(0x06,0x12);																																																																									
-	GC0329_write_cmos_sensor(0x08,0x9c);																																																																									
-	GC0329_write_cmos_sensor(0x51,0x28);																																																																									
-	GC0329_write_cmos_sensor(0x52,0x10);																																																																									
-	GC0329_write_cmos_sensor(0x53,0x20);																																																																									
-	GC0329_write_cmos_sensor(0x54,0x40);																																																																									
-	GC0329_write_cmos_sensor(0x55,0x16);																																																																									
-	GC0329_write_cmos_sensor(0x56,0x30);																																																																									
-	GC0329_write_cmos_sensor(0x58,0x60);																																																																									
-	GC0329_write_cmos_sensor(0x59,0x08);																																																																									
-	GC0329_write_cmos_sensor(0x5c,0x35);																																																																									
-	GC0329_write_cmos_sensor(0x5d,0x72);																																																																									
-	GC0329_write_cmos_sensor(0x67,0x80);																																																																									
-	GC0329_write_cmos_sensor(0x68,0x60);																																																																									
-	GC0329_write_cmos_sensor(0x69,0x90);																																																																									
-	GC0329_write_cmos_sensor(0x6c,0x30);																																																																									
-	GC0329_write_cmos_sensor(0x6d,0x60);																																																																									
-	GC0329_write_cmos_sensor(0x70,0x10);	
-																																																																									
-	GC0329_write_cmos_sensor(0xfe,0x00);																																																																									
-	GC0329_write_cmos_sensor(0x9c,0x0a);																																																																									
-	GC0329_write_cmos_sensor(0xa0,0xaf);																																																																									
-	GC0329_write_cmos_sensor(0xa2,0xff);																																																																									
-	GC0329_write_cmos_sensor(0xa4,0x60);																																																																									
-	GC0329_write_cmos_sensor(0xa5,0x31);																																																																									
-	GC0329_write_cmos_sensor(0xa7,0x35);																																																																									
-	GC0329_write_cmos_sensor(0x42,0xfe);																																																																									
-	GC0329_write_cmos_sensor(0xd1,0x2e);																																																																									
-	GC0329_write_cmos_sensor(0xd2,0x2e);
-///////////////////////////////////////////////
-	GC0329_write_cmos_sensor(0x1f,0x08);																																																																									
-	GC0329_write_cmos_sensor(0x22,0xba);	
-	GC0329_write_cmos_sensor(0xfe,0x00);	
-	///////////////////////////////////////////////
-    	GC0329GammaSelect(GC0329_RGB_Gamma_m6);//0:use default
-    	GC0329_Lens_Select(0);//0:use default
-}
+
 
 
 /*************************************************************************
@@ -1405,7 +728,6 @@ UINT32 GC0329Open(void)
     RETAILMSG(1, (TEXT("Sensor Read ID OK \r\n")));
     // initail sequence write in
     GC0329_Sensor_Init();
-    GC0329_Write_More_Registers();
 	
     return ERROR_NONE;
 } /* GC0329Open */
@@ -1544,7 +866,7 @@ UINT32 GC0329GetInfo(MSDK_SCENARIO_ID_ENUM ScenarioId,
     pSensorInfo->SensorPreviewResolutionX=IMAGE_SENSOR_PV_WIDTH;
     pSensorInfo->SensorPreviewResolutionY=IMAGE_SENSOR_PV_HEIGHT;
     pSensorInfo->SensorFullResolutionX=IMAGE_SENSOR_FULL_WIDTH;
-    pSensorInfo->SensorFullResolutionY=IMAGE_SENSOR_FULL_WIDTH;
+    pSensorInfo->SensorFullResolutionY=IMAGE_SENSOR_FULL_HEIGHT;
 
     pSensorInfo->SensorCameraPreviewFrameRate=30;
     pSensorInfo->SensorVideoFrameRate=30;
@@ -1590,6 +912,9 @@ UINT32 GC0329GetInfo(MSDK_SCENARIO_ID_ENUM ScenarioId,
     pSensorInfo->SensorMasterClockSwitch = 0;
     pSensorInfo->SensorDrivingCurrent = ISP_DRIVING_2MA;
 #endif
+    pSensorInfo->CaptureDelayFrame = 1;
+    pSensorInfo->PreviewDelayFrame = 5;
+    pSensorInfo->VideoDelayFrame = 4;
     switch (ScenarioId)
     {
     case MSDK_SCENARIO_ID_CAMERA_PREVIEW:
@@ -1767,52 +1092,15 @@ BOOL GC0329_set_param_banding(UINT16 para)
 	switch (para)
 	{
 		case AE_FLICKER_MODE_50HZ:
-			GC0329_write_cmos_sensor(0x05, 0x01); 	
-			GC0329_write_cmos_sensor(0x06, 0x32); 
-			GC0329_write_cmos_sensor(0x07, 0x00);
-			GC0329_write_cmos_sensor(0x08, 0x70);
-			
-			GC0329_SET_PAGE1;
-			GC0329_write_cmos_sensor(0x29, 0x00);   //anti-flicker step [11:8]
-			GC0329_write_cmos_sensor(0x2a, 0x3c);   //anti-flicker step [7:0]
-			
-			GC0329_write_cmos_sensor(0x2b, 0x02);   //exp level 0  14.28fps
-			GC0329_write_cmos_sensor(0x2c, 0x58); 
-			GC0329_write_cmos_sensor(0x2d, 0x02);   //exp level 1  12.50fps
-			GC0329_write_cmos_sensor(0x2e, 0xd0); 
-			GC0329_write_cmos_sensor(0x2f, 0x03);   //exp level 2  10.00fps
-			GC0329_write_cmos_sensor(0x30, 0xc0); 
-			GC0329_write_cmos_sensor(0x31, 0x04);   //exp level 3  7.14fps
-			GC0329_write_cmos_sensor(0x32, 0xb0); 
-			GC0329_SET_PAGE0;
-			break;
-
+			GC0329_write_table(gc0329_50hz, ARRAY_SIZE(gc0329_50hz));
+			return TRUE;
 		case AE_FLICKER_MODE_60HZ:
-			GC0329_write_cmos_sensor(0x05, 0x01); 	
-			GC0329_write_cmos_sensor(0x06, 0x32); 
-			GC0329_write_cmos_sensor(0x07, 0x00);
-			GC0329_write_cmos_sensor(0x08, 0x70);
-			
-			GC0329_SET_PAGE1;
-			GC0329_write_cmos_sensor(0x29, 0x00);   //anti-flicker step [11:8]
-			GC0329_write_cmos_sensor(0x2a, 0x32);   //anti-flicker step [7:0]
-			
-			GC0329_write_cmos_sensor(0x2b, 0x02);   //exp level 0  15.00fps
-			GC0329_write_cmos_sensor(0x2c, 0x58); 
-			GC0329_write_cmos_sensor(0x2d, 0x02);   //exp level 0  12.00fps
-			GC0329_write_cmos_sensor(0x2e, 0xbc); 
-			GC0329_write_cmos_sensor(0x2f, 0x03);   //exp level 0  10.00fps
-			GC0329_write_cmos_sensor(0x30, 0x52); 
-			GC0329_write_cmos_sensor(0x31, 0x04);   //exp level 0  7.05fps
-			GC0329_write_cmos_sensor(0x32, 0xb0); 
-			GC0329_SET_PAGE0;
-		break;
+			GC0329_write_table(gc0329_60hz, ARRAY_SIZE(gc0329_60hz));
+			return TRUE;
 		default:
-		return FALSE;
+			return FALSE;
 	}
-
-	return TRUE;
-} /* GC0329_set_param_banding */
+}
 
 
 BOOL GC0329_set_param_exposure(UINT16 para)
@@ -1852,7 +1140,7 @@ BOOL GC0329_set_param_exposure(UINT16 para)
 		break;				
 		
 		case AE_EV_COMP_00:
-			GC0329_write_cmos_sensor(0xd5, value_luma+0x06);
+			GC0329_write_cmos_sensor(0xd5, value_luma);
 			GC0329_write_cmos_sensor(0xfe, 0x01);
 			GC0329_write_cmos_sensor(0x13, value_Y);
 			GC0329_write_cmos_sensor(0xfe, 0x00);
