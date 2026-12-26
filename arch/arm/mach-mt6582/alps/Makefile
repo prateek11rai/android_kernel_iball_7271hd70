@@ -47,6 +47,14 @@ endif
 
 obj-y   +=  lcm/
 #obj-y	+=  hdmi/
+ifeq ($(CONFIG_MTK_CAMERA_IBALL_7271HD70),y)
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  camera/iball_7271hd70/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/ov5648_mipi_raw/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/gc0329_yuv/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/gc2035mipi_yuv/
+obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/sp2529_mipi_yuv/
+obj-$(CONFIG_MTK_FLASHLIGHT)	+=  flashlight/iball_7271hd70/
+else
 obj-$(CONFIG_MTK_IMGSENSOR)	+=  camera/camera/
 obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/t4k04_mipi_raw/
 obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/ov12830_mipi_raw/
@@ -55,6 +63,7 @@ obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/ov5645_mipi_yuv/
 obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/gc0311_yuv/
 obj-$(CONFIG_MTK_IMGSENSOR)	+=  imgsensor/hi708_yuv/
 obj-$(CONFIG_MTK_FLASHLIGHT)   +=  flashlight/constant_flashlight/
+endif
 obj-y	+=  vibrator/
 obj-y	+=  leds/
 obj-y	+=  keypad/

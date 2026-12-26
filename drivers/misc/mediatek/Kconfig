@@ -429,6 +429,15 @@ config MTK_IMGSENSOR
 	help
 	  Camera sensor list, sensor power control and the ISP driver. The
 	  sensors and their power pins are board specific.
+
+config MTK_CAMERA_IBALL_7271HD70
+	bool "Cameras and camera light of the iBall Slide 3G 7271-HD70"
+	depends on MTK_IMGSENSOR
+	default n
+	help
+	  Uses this tablet's sensors, power pins and light instead of those of
+	  the phone the board files were written for.
+
 source "drivers/misc/mediatek/dum-char/Kconfig"
 source "drivers/misc/mediatek/sysenv/Kconfig"
 source "drivers/misc/mediatek/smi/Kconfig"

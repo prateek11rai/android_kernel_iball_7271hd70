@@ -248,6 +248,8 @@
 #define IMX214_SENSOR_ID                        0x0214
 #define IMX220_SENSOR_ID                        0x0220
 #define GC2035_SENSOR_ID			0x2035
+#define GC2035MIPI_SENSOR_ID			0x2035
+#define SP2529MIPI_SENSOR_ID			0x25
 #define GC0329_SENSOR_ID			0xC0
 #define GC0330_SENSOR_ID			0xC1
 #define S5K4H5YX_2LANE_SENSOR_ID                0x485B
@@ -341,7 +343,9 @@
 #define SENSOR_DRVNAME_OV8825_MIPI_RAW   "ov8825mipiraw"
 #define SENSOR_DRVNAME_OV12830_MIPI_RAW   "ov12830mipiraw"
 #define SENSOR_DRVNAME_GC2035_YUV   "gc2035_yuv"
-#define SENSOR_DRVNAME_GC0329_YUV   "gc0329_yuv"
+#define SENSOR_DRVNAME_GC2035MIPI_YUV   "gc2035mipiyuv"
+#define SENSOR_DRVNAME_SP2529_MIPI_YUV   "sp2529mipiyuv"
+#define SENSOR_DRVNAME_GC0329_YUV   "gc0329yuv"
 #define SENSOR_DRVNAME_GC0330_YUV   "gc0330_yuv"
 #define SENSOR_DRVNAME_S5K4H5YC_MIPI_RAW  "s5k4h5ycmipiraw"
 #define SENSOR_DRVNAME_OV13850_MIPI_RAW   "ov13850mipiraw"
