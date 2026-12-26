@@ -2668,7 +2668,8 @@ static int mtkfb_probe(struct device *dev)
     {
         p += 4;
         lcd_fps = simple_strtol(p, NULL, 10);
-        if(0 == lcd_fps) lcd_fps = 6000;
+        /* this tablet's start-up program passes 100000000; the panel runs at 62 Hz */
+        if(lcd_fps < 2000 || lcd_fps > 12000) lcd_fps = 6200;
     }
 
     if(DISP_IsContextInited() == FALSE)
