@@ -29,6 +29,8 @@ Last changed on 26 December 2026. All of it was tested on one tablet, with the L
 | 🟡 | USB | As a device: connected to a computer for all of this work (adb) | As a host, with a USB stick or keyboard plugged **into the tablet**: needs an adapter cable |
 | ⚪ | Camera chips OV5648 and SP2529 | They compile, and pins and supplies equal the official kernel's. **Our tablet has the other two chips, the ones above**; some tablets of this model were made with these | Everything on a real chip |
 
+Most of this is checked by a test bed: one command that runs 26 checks over USB in about a minute, most of them useful on any MT6582 device. It belongs to the port's device repository, which will be public with its first release.
+
 Pins, voltages and timings come from comparing with what the tablet's official kernel does, step by step.
 
 ## Build
