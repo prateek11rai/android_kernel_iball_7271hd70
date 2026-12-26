@@ -36,6 +36,10 @@ ifeq ($(CONFIG_MTK_MMC3516X_AUTO),y)
 obj-y	+=  magnetometer/mmc3516x_auto/
 endif
 
+ifeq ($(CONFIG_MTK_S62X),y)
+obj-y	+=  magnetometer/s62x/
+endif
+
 
 endif
 

@@ -1116,6 +1116,10 @@ config MTK_ST480_AUTO
 	bool "ST480_AUTO for MediaTek package"
 	default n
 
+config MTK_S62X
+	bool "S62X for MediaTek package"
+	default n
+
 config MTK_AKM8963
 	bool "AKM8963 for MediaTek package"
 	default n

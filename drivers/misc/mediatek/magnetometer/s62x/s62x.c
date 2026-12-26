@@ -29,7 +29,6 @@
 #include <linux/hwmsen_dev.h>
 #include <linux/sensors_io.h>
 
-#include <mach/mt_devs.h>
 #include <mach/mt_typedefs.h>
 #include <mach/mt_gpio.h>
 #include <mach/mt_pm_ldo.h>
@@ -1606,6 +1605,8 @@ static int __init s62x_init(void)
 #ifdef MTK_ANDROID_4
 	struct mag_hw *hw = get_cust_mag_hw();
 	printk("%s: i2c_number=%d\n", __func__,hw->i2c_num); 
+	if (hw->i2c_addr[0])
+		i2c_s62x.addr = hw->i2c_addr[0];
 	i2c_register_board_info(hw->i2c_num, &i2c_s62x, 1);
 #endif
         if (platform_driver_register(&ssm_sensor_driver)) {

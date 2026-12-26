@@ -23,6 +23,10 @@ ifeq ($(CONFIG_MTK_YAS532),y)
 obj-y   +=  yamaha532/
 endif
 
+ifeq ($(CONFIG_MTK_S62X),y)
+obj-y	+=  s62x/
+endif
+
 ifeq ($(CONFIG_MTK_ST480_AUTO),y)
 obj-y	+=  st480_auto/
 endif
