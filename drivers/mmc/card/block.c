@@ -1798,7 +1798,7 @@ static void mmc_blk_rw_rq_prep(struct mmc_queue_req *mqrq,
 	brq->data.sg_len = mmc_queue_map_sg(mq, mqrq);
 
 	if (brq->data.sg_len > 1024)
-		pr_err("%s:%d sglen = %x\n", __func__, __LINE__, brq->data.sg_len);
+		pr_debug("%s:%d sglen = %x\n", __func__, __LINE__, brq->data.sg_len);
 
 	/*
 	 * Adjust the sg list so it is the same size as the
@@ -1817,7 +1817,7 @@ static void mmc_blk_rw_rq_prep(struct mmc_queue_req *mqrq,
 			}
 		}
 		brq->data.sg_len = i;
-		pr_err("%s:%d sglen = %x\n", __func__, __LINE__, brq->data.sg_len);
+		pr_debug("%s:%d sglen = %x\n", __func__, __LINE__, brq->data.sg_len);
 	}
 
 	mqrq->mmc_active.mrq = &brq->mrq;
@@ -2027,7 +2027,7 @@ static void mmc_blk_packed_hdr_wrq_prep(struct mmc_queue_req *mqrq,
 
 	brq->data.sg = mqrq->sg;
 	brq->data.sg_len = mmc_queue_map_sg(mq, mqrq);
-	pr_err("%s: sglen = %d\n", __func__, brq->data.sg_len);
+	pr_debug("%s: sglen = %d\n", __func__, brq->data.sg_len);
 
 	mqrq->mmc_active.mrq = &brq->mrq;
 	mqrq->mmc_active.err_check = mmc_blk_packed_err_check;
