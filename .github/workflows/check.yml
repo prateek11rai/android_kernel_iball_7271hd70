@@ -1,0 +1,23 @@
+# Builds the kernel and compares its drivers with the tablet's original kernel, for every pull request.
+name: check
+on:
+  pull_request:
+  push:
+    branches: [android-8.1]
+    paths-ignore: ["**.md", ".github/ISSUE_TEMPLATE/**", ".github/banner.svg"]
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sh tools/iball-7271hd70/check.sh
+      - if: failure()
+        run: tail -n 60 out/build.log
