@@ -1,0 +1,23 @@
+name: I tried it on my tablet
+description: What works on yours. "Everything" is a useful answer too
+labels: [tested]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: As printed on the back
+      placeholder: iBall Slide 3G 7271-HD70
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: Which version of the kernel?
+      description: A commit or a tag. The text after "Linux version" in Settings or in /proc/version helps too
+    validations: {required: true}
+  - type: textarea
+    id: works
+    attributes:
+      label: What works, and what doesn't?
+      description: How did you check it? For example "charged from 20 to 100 % with a wall charger"
+    validations: {required: true}

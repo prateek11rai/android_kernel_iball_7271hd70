@@ -1,0 +1,24 @@
+name: Problem
+description: It doesn't build, doesn't start, or a part stopped working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please take out IMEI, serial number, phone number and Wi-Fi names. Logs can contain them.
+  - type: input
+    id: version
+    attributes:
+      label: Which version of the kernel?
+      description: A commit or a tag
+    validations: {required: true}
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The last lines of the build, or of `dmesg`
+      render: text
