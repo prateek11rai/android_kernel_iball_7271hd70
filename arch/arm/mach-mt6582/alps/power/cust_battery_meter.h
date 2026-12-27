@@ -35,15 +35,15 @@
 #define FG_METER_RESISTANCE 	0
 
 /* Qmax for battery  */
-#define Q_MAX_POS_50	1399
-#define Q_MAX_POS_25	1499
-#define Q_MAX_POS_0		1377
-#define Q_MAX_NEG_10	1237
+#define Q_MAX_POS_50	2920
+#define Q_MAX_POS_25	2900
+#define Q_MAX_POS_0		2706
+#define Q_MAX_NEG_10	2578
 
-#define Q_MAX_POS_50_H_CURRENT	1377
-#define Q_MAX_POS_25_H_CURRENT	1473
-#define Q_MAX_POS_0_H_CURRENT	1247
-#define Q_MAX_NEG_10_H_CURRENT	819
+#define Q_MAX_POS_50_H_CURRENT	2873
+#define Q_MAX_POS_25_H_CURRENT	2817
+#define Q_MAX_POS_0_H_CURRENT	2445
+#define Q_MAX_NEG_10_H_CURRENT	1240
 
 
 /* Discharge Percentage */
