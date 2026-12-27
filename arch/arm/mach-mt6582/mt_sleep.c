@@ -264,6 +264,21 @@ void slp_module_init(void)
 #endif
 }
 
+/*
+ * Sleep now, even while a cable or a wake lock keeps the tablet awake: for tests.
+ * With slp_pwake_time set, the power controller's timer ends it after that many seconds.
+ */
+static int slp_now_set(const char *val, const struct kernel_param *kp)
+{
+    return pm_suspend(PM_SUSPEND_MEM);
+}
+
+static const struct kernel_param_ops slp_now_ops = {
+    .set = slp_now_set,
+};
+
+module_param_cb(slp_now, &slp_now_ops, NULL, 0200);
+
 module_param(slp_ck26m_on, bool, 0644);
 
 module_param(slp_cpu_pdn, bool, 0644);
