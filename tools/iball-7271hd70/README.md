@@ -35,7 +35,7 @@ A changed driver may differ for a good reason. Then say so in the commit. `stock
 
 It runs on your computer, not in a container: Docker on a Mac or on Windows can't reach USB devices.
 
-**`try` needs** Android 8.1 on the tablet, a small rescue system with adb in the recovery slot, and root over adb (Settings, Developer options, Root access). Our Android port for this tablet has all three; it isn't public yet. `try` keeps that rescue system's files and changes only the kernel next to them, so no part of Android runs and nothing hides a kernel fault. The tablet's normal start is never changed: a kernel that crashes leads back to Android with the next restart.
+**`try` needs** Android 8.1 on the tablet, a small rescue system with adb in the recovery slot, and root over adb (Settings, Developer options, Root access). [Our Android port for this tablet](https://github.com/prateek11rai/android_device_iball_7271hd70) has all three. `try` keeps that rescue system's files and changes only the kernel next to them, so no part of Android runs and nothing hides a kernel fault. The tablet's normal start is never changed: a kernel that crashes leads back to Android with the next restart.
 
 **State on 27 December 2026:** `test` passed all 15 checks on our tablet. Of `try`, writing the slot and restoring it were tried; starting a kernel this way was not.
 

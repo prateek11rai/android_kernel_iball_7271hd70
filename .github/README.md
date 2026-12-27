@@ -47,7 +47,7 @@ sh tools/iball-7271hd70/check.sh
 
 ## Try it on a tablet
 
-This needs `adb`, Python 3.10 or newer ([uv](https://docs.astral.sh/uv/) finds one for you), and a tablet with our Android 8.1 port, which isn't public yet. It starts the new kernel once from the recovery slot, tests it over USB, and puts the slot back. Android isn't touched:
+This needs `adb`, Python 3.10 or newer ([uv](https://docs.astral.sh/uv/) finds one for you), and a tablet with [our Android 8.1 port](https://github.com/prateek11rai/android_device_iball_7271hd70). It starts the new kernel once from the recovery slot, tests it over USB, and puts the slot back. Android isn't touched:
 
 ```sh
 uv run tools/iball-7271hd70/tablet.py try out/zImage
