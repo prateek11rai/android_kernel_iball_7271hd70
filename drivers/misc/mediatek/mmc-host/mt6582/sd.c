@@ -1437,7 +1437,11 @@ void msdc_set_driving(struct msdc_host *host,struct msdc_hw *hw,bool sd_18)
     }
 }
 
-#ifdef CONFIG_MTK_MT8193_SUPPORT
+/*
+ * Boards with the MT8193 bridge keep the eMMC powered in suspend. The card only
+ * sleeps then (CMD5), and after a power cut it wouldn't answer the call to wake up.
+ */
+#if defined(CONFIG_MTK_MT8193_SUPPORT) || defined(CONFIG_MTK_MT8193_BRIDGE)
 static void msdc_emmc_power_8193(struct msdc_host *host,u32 on)
 {
 	unsigned long tmo = 0; 
@@ -8970,7 +8974,7 @@ static void msdc_set_host_power_control(struct msdc_host *host)
    switch(host->id){
       case 0:
           if(MSDC_EMMC == host->hw->host_function){
-#ifdef CONFIG_MTK_MT8193_SUPPORT
+#if defined(CONFIG_MTK_MT8193_SUPPORT) || defined(CONFIG_MTK_MT8193_BRIDGE)
               host->power_control = msdc_emmc_power_8193;
 #else
               host->power_control = msdc_emmc_power;
@@ -9009,7 +9013,7 @@ static void msdc_set_host_power_control(struct msdc_host *host)
     switch(host->id){
         case 0:
             if(MSDC_EMMC == host->hw->host_function){
-#ifdef CONFIG_MTK_MT8193_SUPPORT
+#if defined(CONFIG_MTK_MT8193_SUPPORT) || defined(CONFIG_MTK_MT8193_BRIDGE)
                 host->power_control = msdc_emmc_power_8193;
 #else
                 host->power_control = msdc_emmc_power;
@@ -9058,7 +9062,7 @@ static void msdc_set_host_power_control(struct msdc_host *host)
             break;    
         case 4:
             if(MSDC_EMMC == host->hw->host_function){
-#ifdef CONFIG_MTK_MT8193_SUPPORT
+#if defined(CONFIG_MTK_MT8193_SUPPORT) || defined(CONFIG_MTK_MT8193_BRIDGE)
                 host->power_control = msdc_emmc_power_8193;
 #else
                 host->power_control = msdc_emmc_power;
