@@ -1,0 +1,6 @@
+#!/bin/sh
+# Builds the last commit and compares its drivers before it leaves this computer. Skipped when only texts changed.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+last=$(cat out/checked 2>/dev/null)
+if [ -n "$last" ] && git diff --quiet "$last" HEAD -- . ':!*.md' ':!.github' 2>/dev/null; then exit 0; fi
+sh tools/iball-7271hd70/check.sh < /dev/null && git rev-parse HEAD > out/checked

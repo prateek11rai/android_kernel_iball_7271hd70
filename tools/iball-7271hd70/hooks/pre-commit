@@ -1,0 +1,9 @@
+#!/bin/sh
+# Quick: stops what must not get into a commit.
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '^out/|\.(img|elf|zip|apk)$|(^|/)(vmlinux|zImage)$')
+[ -z "$bad" ] || { echo "build results and firmware don't belong in a commit:"; echo "$bad"; exit 1; }
+if [ "$(git config core.ignorecase)" = true ]; then
+	bad=$(git diff --cached --name-only | grep -E '^(net/netfilter|net/ipv[46]/netfilter|include/uapi/linux/netfilter)')
+	[ -z "$bad" ] || { echo "this computer mixes up netfilter files whose names differ only in upper and lower case. Leave them out:"; echo "$bad"; exit 1; }
+fi
+exit 0
