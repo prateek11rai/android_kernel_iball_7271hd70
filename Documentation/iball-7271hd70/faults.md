@@ -106,7 +106,9 @@ There were three faults behind it, and at first no way to see any of them.
 - **How it was measured:** the tablet has no current sensor. Pause charging, start short sleeps of the same length through `/sys/module/mt_sleep/parameters`, read the battery voltage right after each, and switch one thing on and off between them. That shows differences of about 2 mV; 100 mA are about 20 mV.
 - **Not the reason:** the panel's supply, the HDMI part of the MT8193, Wi-Fi, the phone chip.
 - **No gain either:** two settings in which the original kernel differs, `CC_SRCLKENA_MASK` before a sleep, and leaving `SMPS_AUTOFF_DIS` alone in the key driver.
-- **Not tried:** the touch chip's supply (GPIO 112 stays high, as with the original kernel), the original kernel's sleep program (`pcm_suspend`), and how much the original system uses in a night.
+- **Ruled out by reading:** the touch chip. Both kernels pull its shutdown pin (GPIO 10) low when the screen goes off, and its data sheet gives less than 30 µA for that state. Its supply (GPIO 112) stays on in both.
+- **Ruled out by reading:** the original kernel's sleep program (`pcm_suspend`). Ours is the same plus one routine, which lowers the processor's voltage step on the way into sleep and raises it again on waking. The original has less, not more.
+- **Not known:** how much the original system uses in a night, and how much the battery loses with the tablet switched off.
 
 ## What this taught us
 
