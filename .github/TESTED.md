@@ -59,7 +59,7 @@ Kernel [`344785f3`](https://github.com/prateek11rai/android_kernel_iball_7271hd7
 | Cameras | Preview, photos, video and flash in lamplight. Daylight: not tried | December 2026 |
 | Power key | Pressed: sleeps, wakes | December 2026 |
 | Volume keys | Their pins were pulled low by a program: our tablet's buttons are worn out | December 2026 |
-| Sleep | Without the cable for 2 minutes 40 seconds, then awake with the power key. A whole night: not tried | December 2026, [`b0eec352`](https://github.com/prateek11rai/android_kernel_iball_7271hd70/commit/b0eec35299ece3a6a98ee98d00d4cba29f6839bd) |
+| Sleep | Without the cable for 2 minutes 40 seconds, then awake with the power key. Nights without the cable work too, but use too much: see [faults](../Documentation/iball-7271hd70/faults.md#open-sleep-uses-too-much) | December 2026, [`b0eec352`](https://github.com/prateek11rai/android_kernel_iball_7271hd70/commit/b0eec35299ece3a6a98ee98d00d4cba29f6839bd) |
 | Charging | Currents, voltages and battery tables equal the original kernel's. A full charge and a wall charger: not tried | December 2026, [`7eb27919`](https://github.com/prateek11rai/android_kernel_iball_7271hd70/commit/7eb279193a24fff81dd737c47533816db129c0ae) |
 
 ## Never tried

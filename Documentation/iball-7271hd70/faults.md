@@ -6,6 +6,7 @@ For everyone who meets one of these on a similar device. Each entry says what wa
 |---|---|---|
 | [Storage lost in sleep](#restart-instead-of-sleep) | Restarts when the screen goes off | `ac98f447`, `b0eec352` |
 | [Battery charged too high](#battery-charged-too-high) | Nothing: that was the problem | `7eb27919` |
+| [Battery level far too high](#the-battery-level-is-far-too-high) | 37 % shown, empty in truth | `337ad8f4` |
 | [Overwriting shared files](#shared-files-cant-be-overwritten) | Apps can't save | `344785f3` |
 | [No view of shared storage](#apps-dont-see-the-shared-storage) | Apps find no files | `1f32c141` |
 | [Black screen, no log](#a-black-screen-and-no-log) | Nothing at all | `4a661f6f`, `9eea64f8`, `d9db5edb` |
@@ -31,6 +32,15 @@ For everyone who meets one of these on a similar device. Each entry says what wa
 - **How it was found:** the constant tables of our kernel were searched for, byte by byte, in the original one. The battery's weren't there.
 - **Fix:** voltage, currents and tables of the original kernel. The processor's lowest voltage was wrong in the same way (`e531a7e5`).
 - **Now checked by:** `check.sh`, "charging", "battery" and "processor"; `tablet.py test battery`.
+
+## The battery level is far too high
+
+- **Seen:** 77 % when the tablet was put away, still 77 % after a night. Later it showed 37 % at 3.49 V at rest, which is empty, and fell to 0 within moments on a charger. While charging, it said 100 % at a true 90 %.
+- **Make it happen:** without a cable, let it sleep for more than half an hour, and compare the level with the voltage in `/sys/class/power_supply/battery/batt_vol` and the battery's table.
+- **Cause, sleep:** the driver doesn't count while asleep. It corrects itself with a voltage that the power chip takes by itself when it wakes, but on this tablet that reading never changes.
+- **Cause, charging:** a limit of 99 % while charging was there, and the next function undid it.
+- **Fix:** after half an hour of sleep, measure the battery and look its level up in the table; only downwards, as it can't have gained anything. 100 % only once charging has ended.
+- **Now checked by:** nothing. It takes half an hour without a cable; the log then has a line with `[rest]`.
 
 ## Shared files can't be overwritten
 
@@ -89,6 +99,14 @@ There were three faults behind it, and at first no way to see any of them.
 
 - **Cause:** the kernel's own kicker keeps the watchdog quiet, so a driver that is stuck while shutting down left the tablet hanging for good.
 - **Fix:** a second hardware timer starts when a restart begins.
+
+## Open: sleep uses too much
+
+- **Seen:** about 62 % of the battery in 19 hours, around 95 mA, estimated from the voltage. The processor slept for more than 99 % of that time.
+- **How it was measured:** the tablet has no current sensor. Pause charging, start short sleeps of the same length through `/sys/module/mt_sleep/parameters`, read the battery voltage right after each, and switch one thing on and off between them. That shows differences of about 2 mV; 100 mA are about 20 mV.
+- **Not the reason:** the panel's supply, the HDMI part of the MT8193, Wi-Fi, the phone chip.
+- **No gain either:** two settings in which the original kernel differs, `CC_SRCLKENA_MASK` before a sleep, and leaving `SMPS_AUTOFF_DIS` alone in the key driver.
+- **Not tried:** the touch chip's supply (GPIO 112 stays high, as with the original kernel), the original kernel's sleep program (`pcm_suspend`), and how much the original system uses in a night.
 
 ## What this taught us
 
