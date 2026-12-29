@@ -27,11 +27,11 @@ uv run --python 3.12 tools/iball-7271hd70/tablet.py test     # one certain versi
 
 ## Without a tablet: `check.sh`
 
-`sh tools/iball-7271hd70/check.sh` needs only Docker. It builds your **last commit**, so commit first, and leaves `zImage`, `vmlinux` and the log in `out/`. Then it compares 18 things with the original kernel: the steps that switch on the screen, touch and cameras, the camera registers, the charging limits, the battery tables and the processor's voltages.
+`sh tools/iball-7271hd70/check.sh` needs only Docker. It builds your **last commit** and stops when a changed file isn't in it, so commit first. It leaves `zImage`, `vmlinux` and the log in `out/`. Then it compares 18 things with the original kernel: the steps that switch on the screen, touch and cameras, the camera registers, the charging limits, the battery tables and the processor's voltages.
 
 The original kernel isn't needed for that: `stock.json` holds the number of steps and a checksum of each. It says that something differs, not where. If you have iBall's `boot.img` of Android 4.4, `check.sh boot.img` shows the first step that differs. [Where it is from](../../Documentation/iball-7271hd70/drivers.md#how-to-get-at-a-missing-driver).
 
-A changed driver may differ for a good reason. Then say so in the commit. `stock.json` is only written from the original kernel, with `compare/compare_drivers.py STOCK.elf VMLINUX --record stock.json`; never change it to make a check pass.
+A changed driver may differ for a good reason. Then put a line into `compare/known.json`, in the same commit, with the checksum from the `DIFF` line and the reason: `{"camera power, sp2529mipiyuv": {"ours": "...", "reason": "..."}}`. The check then says `KNOWN` instead, until that driver changes again. `stock.json` is only written from the original kernel, with `compare/compare_drivers.py STOCK.elf VMLINUX --record stock.json`; never change it to make a check pass.
 
 ## With a tablet: `tablet.py`
 

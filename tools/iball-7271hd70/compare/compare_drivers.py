@@ -605,11 +605,17 @@ def main() -> int:
     title = "processor speeds and voltages"
     if args.stock.suffix == ".json":
         recorded = json.loads(args.stock.read_text())
+        # Different on purpose: {"name of the check": {"ours": "checksum", "reason": "..."}}
+        known: dict[str, dict[str, str]] = json.loads(args.stock.with_name("known.json").read_text())
         results = []
         for name, steps in (ported | {title: tables}).items():
-            same = recorded.get(name) == digest(steps)
-            print(f"{'PASS' if same else 'DIFF'}  {name}: {len(steps)} steps, {'as' if same else 'not as'} in the original kernel")
-            results.append(same)
+            ours = digest(steps)
+            checksum = str(ours["sha256"])
+            same = recorded.get(name) == ours
+            meant = known.get(name, {}).get("ours") == checksum
+            print(f"{'PASS' if same else 'KNOWN' if meant else 'DIFF'}  {name}: {len(steps)} steps, {'as' if same else 'not as'} in the original kernel"
+                  + ("" if same else f", on purpose: {known[name]['reason']}" if meant else f" (ours: {checksum})"))
+            results.append(same or meant)
         if not all(results):
             print("Run it with the original boot.img to see where they differ.")
         return 0 if all(results) else 1

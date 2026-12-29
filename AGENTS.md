@@ -5,7 +5,7 @@ The kernel for one tablet, the iBall Slide 3G 7271-HD70 (MediaTek MT8312), for A
 ## Before you change something
 
 - Our part starts after `0098cf45` on the branch `android-8.1`. The other branches are DeVviL's: leave them as they are.
-- Configuration: `arch/arm/configs/iball_7271hd70_defconfig`. Compiler: GCC 4.9.3. `sh tools/iball-7271hd70/check.sh` builds the last commit in a container and compares the drivers with the original kernel: every line has to say PASS.
+- Configuration: `arch/arm/configs/iball_7271hd70_defconfig`. Compiler: GCC 4.9.3. `sh tools/iball-7271hd70/check.sh` builds the last commit in a container and compares the drivers with the original kernel.
 - [`drivers.md`](Documentation/iball-7271hd70/drivers.md) lists every chip, its pins and its driver, [`faults.md`](Documentation/iball-7271hd70/faults.md) what went wrong before. A new driver or a repaired fault gets its lines there in the same change.
 - Our tools and tests are only in [`tools/iball-7271hd70/`](tools/iball-7271hd70/README.md), our pages in `Documentation/iball-7271hd70/` and `.github/`. The rest is Linux's own order: a driver goes where Linux keeps its kind.
 - Pins, voltages, addresses and timings are the ones the tablet's official kernel uses. Don't guess one: a wrong one can damage the hardware.
@@ -17,9 +17,15 @@ The kernel for one tablet, the iBall Slide 3G 7271-HD70 (MediaTek MT8312), for A
 | When | Run | Must hold |
 |---|---|---|
 | Once per clone | `sh tools/iball-7271hd70/hooks/install.sh` | The two git hooks are on. Where git takes its hooks from another place it changes nothing: run `check.sh` by hand before a push |
-| After a commit that changes code | `sh tools/iball-7271hd70/check.sh` | Every line says PASS |
+| After a commit that changes code | `sh tools/iball-7271hd70/check.sh`. It builds the last commit, not what is still open | Every line says PASS, or KNOWN for a difference that is there on purpose: it needs a reason in `compare/known.json` and the owner's yes. **Never edit `stock.json`:** it is what the original kernel does |
 | A tablet is connected | `python3 tools/iball-7271hd70/tablet.py test`, a minute, no restart. It tests the kernel that runs, so nothing has to be built | No FAIL |
-| A new kernel, before anyone installs it | `python3 tools/iball-7271hd70/tablet.py try out/zImage`. It restarts the tablet twice: ask its owner first | No FAIL |
+| A new kernel | On a tablet, before anyone else installs it: see below | No FAIL |
+
+**A kernel change, from start to end:**
+
+1. Change it here and commit. `check.sh` has to pass.
+2. Put it on a tablet. **With a clone of the [Android system](https://github.com/prateek11rai/android_device_iball_7271hd70)** whose `local/kernel` is this clone: `sh rom/build.sh --kernel --try` there builds, installs and tests it. This is the way every version was made. **Without it:** `python3 tools/iball-7271hd70/tablet.py try out/zImage` starts the kernel once from the recovery slot; writing and restoring the slot were tested, starting a kernel this way was not. Both restart the tablet: ask its owner first.
+3. Say in the commit or pull request what was measured, and update `TESTED.md` and the two pages in `Documentation/iball-7271hd70/` if they say something else now.
 
 ## Never in a commit, a message, an issue or a release
 
@@ -42,4 +48,4 @@ If something private was committed, tell the owner before anything else and don'
 - Say what was tested and on what. "Compiles", "same values as the official kernel" and "works on the tablet" are different claims. The front page and `.github/TESTED.md` have to stay true: change them in the same pull request. The table "By a script" is written by `tests/tested.py` of the other repository, never by hand.
 - The pages here are about the kernel. The Android system around it has its own repository.
 - Push only when the owner has said so.
-- Every version gets a tag **and a release**, with the same number as the Android system's: what changed, the built kernel, its configuration and `SHA256SUMS`. A tag alone leaves the Releases page empty.
+- Every version gets a tag **and a release**, with the same number as the Android system's. The steps for both are in that repository's [releasing.md](https://github.com/prateek11rai/android_device_iball_7271hd70/blob/lineage-15.1/docs/releasing.md).
