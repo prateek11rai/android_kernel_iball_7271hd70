@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds the kernel: zImage, vmlinux and .config end up in OUT (default: out/). Needs GCC 4.9.3, see Dockerfile.
 set -e
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/../../.."
 OUT=${OUT:-$PWD/out}
 export ARCH=arm CROSS_COMPILE="${CROSS_COMPILE:-arm-none-eabi-}"
 mkdir -p "$OUT/build" && echo '*' > "$OUT/.gitignore"

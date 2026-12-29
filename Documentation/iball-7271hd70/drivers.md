@@ -55,7 +55,7 @@ This is how screen, bridge and touch were made. The tools are in [`tools/iball-7
 1. **Look here first.** `drivers/misc/mediatek` holds many drivers that this tablet's configuration doesn't build.
 2. **Look in other published MediaTek kernels.** Phones share chips: both cameras' drivers were found that way. Keep the author and the source in the commit.
 3. **Get the original kernel.** It is in `boot.img` of iBall's Android 4.4 firmware (`KK V07` of 4 September 2014, Linux 3.4.67). iBall no longer offers it; copies are on firmware sites, for example under the name `iBall_Slide_3G_7271_HD70_KK_V07_MT6582_V2.11_20140904.zip`, SHA-256 `0293624dc332f190954d73bfb134a832a8b42fa3f6270b9873983a61695cb326`. Don't add firmware to this repository.
-4. **Give it its function names back.** `make_elf.py boot.img stock.elf` finds the kernel's own symbol table and makes a file that `objdump` and `gdb` understand.
+4. **Give it its function names back.** `study/make_elf.py boot.img stock.elf` finds the kernel's own symbol table and makes a file that `objdump` and `gdb` understand.
 5. **Read what the driver does,** not how it is written: which pins, which registers, which values, which waits. Then write a new one that does the same.
 6. **Prove it.** `compare_drivers.py stock.elf vmlinux` runs both drivers in a small ARM interpreter and compares every step. Add your driver to `measure()`.
 7. **Try it on a tablet** with `tablet.py try`. Equal steps are strong evidence, not a test.
