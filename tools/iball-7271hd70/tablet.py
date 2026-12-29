@@ -240,17 +240,18 @@ def sleep() -> str:
     switches = "/sys/module/mt_sleep/parameters"
     if not answers(f"[ -e {switches}/slp_now ]"):
         raise Skip("this kernel has no slp_now")
+    # Screen off first, as Android does it: forced asleep while drawing, the graphics chip can hang and take the kernel along.
     # /proc/uptime counts the time asleep, the timers' clock doesn't. USB is off after a forced sleep: cmode
     # connects it again, more than once if the computer misses it.
     clock_ = "now() { set -- $(cut -d. -f1 /proc/uptime) $(grep -m1 now.at /proc/timer_list); echo $(($1 - $4 / 1000000000)); }"
-    script = (f"{clock_}; old=$(now); sleep 2; echo 5 > {switches}/slp_pwake_time; "
+    script = (f"{clock_}; old=$(now); input keyevent 223; sleep 4; echo 5 > {switches}/slp_pwake_time; "
               f"for i in 1 2 3 4 5 6; do echo 1 > {switches}/slp_now; sleep 1; [ $(($(now) - old)) -ge 4 ] && break; done; "
-              f"echo $(($(now) - old)) > /dev/slept; echo -1 > {switches}/slp_pwake_time; "
+              f"echo $(($(now) - old)) > /dev/slept; echo -1 > {switches}/slp_pwake_time; input keyevent 224; "
               "for i in 1 2 3 4 5 6; do echo 0 > /sys/devices/platform/mt_usb/cmode; sleep 2; echo 1 > /sys/devices/platform/mt_usb/cmode; sleep 6; "
               "[ $(cat /sys/class/android_usb/android0/state) = CONFIGURED ] && break; done")
     start = shell("cat /proc/sys/kernel/random/boot_id")
     adb("shell", f"rm -f /dev/slept; nohup setsid sh -c '{script}' > /dev/null 2>&1 &")
-    time.sleep(18)
+    time.sleep(20)
     assert wait("[ -s /dev/slept ]", 60, "  answers again"), "no answer after the sleep"
     assert shell("cat /proc/sys/kernel/random/boot_id") == start, "the tablet restarted; /proc/last_kmsg says why"
     seconds = int(shell("cat /dev/slept; rm /dev/slept"))
