@@ -18,7 +18,7 @@ The kernel for one tablet, the iBall Slide 3G 7271-HD70 (MediaTek MT8312), for A
 - Anything about the people and computers behind the work: real names, private e-mail addresses, employers, home folders, computer names, keys, passwords. Commits use the GitHub noreply address. Authors of code from elsewhere keep their credit.
 - Pictures from the tablet's cameras, complete firmware, backups, build output.
 
-The owner runs a check for all of this before every push. It is in the repository of the Android system for this tablet, which isn't public yet:
+The owner runs a check for all of this before every push. It is in the [repository of the Android system](https://github.com/prateek11rai/android_device_iball_7271hd70) for this tablet:
 
 ```sh
 python3 rom/privacy.py path/to/this/clone     # must say "nothing private"
@@ -33,3 +33,4 @@ If something private was committed, tell the owner before anything else and don'
 - Say what was tested and on what. "Compiles", "same values as the official kernel" and "works on the tablet" are different claims. The front page and `.github/TESTED.md` have to stay true: change them in the same pull request. The table "By a script" is written by `kernel/tools/tested.py` of the other repository, never by hand.
 - The pages here are about the kernel. The Android system around it has its own repository.
 - Push only when the owner has said so.
+- Every version gets a tag **and a release**, with the same number as the Android system's: what changed, the built kernel, its configuration and `SHA256SUMS`. A tag alone leaves the Releases page empty.
