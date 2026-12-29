@@ -163,6 +163,10 @@ kal_int32 g_hw_ocv_before_sleep = 0;
 struct timespec g_rtc_time_before_sleep, xts_before_sleep;
 kal_int32 g_sw_vbat_temp = 0;
 struct timespec last_oam_run_time;
+#if defined(SOC_BY_SW_FG)
+/* The level was just read from the rested battery: battery_common.c shows it at once. */
+bool bat_level_from_rest;
+#endif
 
 /* aging mechanism */
 #ifdef MTK_ENABLE_AGING_ALGORITHM
@@ -3715,6 +3719,55 @@ static void battery_aging_check(void)
 }
 #endif
 
+#if defined(SOC_BY_SW_FG)
+#define REST_SECONDS		1800	/* asleep, before the voltage says how full the battery is */
+#define REST_AWAKE_SECONDS	60	/* awake for longer in between: start again */
+#define REST_LOAD_MV		20	/* what waking up itself takes off the voltage */
+
+/*
+ * The power chip's own reading (GET_HW_OCV) never changes on the iBall 7271-HD70, so
+ * nothing counted what a sleep used. Measure the rested battery instead. Only downwards:
+ * without a charger it can't have gained anything.
+ */
+static void oam_correct_after_rest(void)
+{
+	static struct timespec last_awake;
+	static long rested;
+	struct timespec xts, tom, sleep, awake;
+	kal_int32 vbat = 5;	/* samples */
+	kal_int32 dod;
+
+	/* the time asleep since the start, and the time awake */
+	get_xtime_and_monotonic_and_sleep_offset(&xts, &tom, &sleep);
+	getrawmonotonic(&awake);
+
+	if (awake.tv_sec - last_awake.tv_sec > REST_AWAKE_SECONDS)
+		rested = 0;
+	rested += sleep.tv_sec - g_rtc_time_before_sleep.tv_sec;
+	last_awake = awake;
+
+	if (bat_is_charger_exist() == KAL_TRUE)
+		rested = 0;
+	if (rested < REST_SECONDS)
+		return;
+	rested = 0;
+
+	battery_meter_ctrl(BATTERY_METER_CMD_GET_ADC_V_BAT_SENSE, &vbat);
+	dod = fgauge_read_d_by_v(vbat + REST_LOAD_MV);
+	bm_print(BM_LOG_CRTI, "[rest] vbat=%d, level %d, was %d\n", vbat, 100 - dod, 100 - oam_d_5);
+	if (dod <= oam_d_5)
+		return;
+
+	oam_d_5 = dod;
+	reset_parameter_dod_change();
+	reset_parameter_car();
+	oam_v_ocv_1 = oam_v_ocv_2 = vbat + REST_LOAD_MV;
+	oam_r_1 = oam_r_2 = fgauge_read_r_bat_by_v(oam_v_ocv_2);
+	d5_count = 0;
+	bat_level_from_rest = true;
+}
+#endif
+
 static int battery_meter_resume(struct platform_device *dev)
 {
 #if defined(CONFIG_POWER_EXT)
@@ -3735,6 +3788,10 @@ static int battery_meter_resume(struct platform_device *dev)
 			    "[battery_meter_resume] sleep time = %d, g_spm_timer = %d\n",
 			    _g_bat_sleep_total_time, g_spm_timer);
 
+#if defined(SOC_BY_SW_FG)
+	oam_correct_after_rest();
+#endif
+
 #if defined(SOC_BY_HW_FG)
 #ifdef MTK_ENABLE_AGING_ALGORITHM
     if(bat_is_charger_exist() == KAL_FALSE)
@@ -3750,19 +3807,6 @@ static int battery_meter_resume(struct platform_device *dev)
 	bat_spm_timeout = true;
 #if defined(SOC_BY_SW_FG)    
 	battery_meter_ctrl(BATTERY_METER_CMD_GET_HW_OCV, &hw_ocv_after_sleep);
-	if (_g_bat_sleep_total_time > 3600) {	/* 1hr */
-		if (hw_ocv_after_sleep < g_hw_ocv_before_sleep) {
-			oam_d0 = fgauge_read_d_by_v(hw_ocv_after_sleep);
-			oam_v_ocv_2 = oam_v_ocv_1 = hw_ocv_after_sleep;
-			oam_car_1 = 0;
-			oam_car_2 = 0;
-		} else {
-			oam_car_1 = oam_car_1 + (40* (rtc_time_after_sleep.tv_sec - g_rtc_time_before_sleep.tv_sec)/3600); //0.1mAh
-			oam_car_2 = oam_car_2 + (40* (rtc_time_after_sleep.tv_sec - g_rtc_time_before_sleep.tv_sec)/3600); //0.1mAh	
-		}
-	}
-    //FIXME
-    
 	bm_print(BM_LOG_CRTI,
 		 "sleeptime=(%d)s, be_ocv=(%d), af_ocv=(%d), D0=(%d), car1=(%d), car2=(%d)\n",
 		 _g_bat_sleep_total_time,

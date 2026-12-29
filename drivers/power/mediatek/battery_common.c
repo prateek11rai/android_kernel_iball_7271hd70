@@ -202,6 +202,7 @@ static DECLARE_WAIT_QUEUE_HEAD(charger_hv_detect_waiter);
 static struct hrtimer battery_kthread_timer;
 static kal_bool g_battery_soc_ready = KAL_FALSE;
 extern BOOL bat_spm_timeout;
+extern bool bat_level_from_rest;
 extern U32 _g_bat_sleep_total_time;
 
 /* ////////////////////////////////////////////////////////////////////////////// */
@@ -1716,6 +1717,9 @@ static void battery_update(struct battery_data *bat_data)
 					    BMT_status.UI_SOC, BMT_status.SOC);
 		} else {
 			mt_battery_Sync_UI_Percentage_to_Real();
+			/* The sync undoes the limit of the check above: 100 only once charging has ended. */
+			if (BMT_status.charger_exist == KAL_TRUE && BMT_status.UI_SOC > 99)
+				BMT_status.UI_SOC = 99;
 		}
 	}
 
@@ -2059,10 +2063,12 @@ void mt_battery_GetBatteryData(void)
 	temperatureV = battery_meter_get_tempV();
 	temperatureR = battery_meter_get_tempR(temperatureV);
 
-	if (bat_meter_timeout == KAL_TRUE || bat_spm_timeout == TRUE) {
+	if (bat_meter_timeout == KAL_TRUE || bat_spm_timeout == TRUE || bat_level_from_rest) {
 		SOC = battery_meter_get_battery_percentage();
-		//if (bat_spm_timeout == true)
-			//BMT_status.UI_SOC = battery_meter_get_battery_percentage();
+		/* One percent a minute would take half an hour to tell what a night used. */
+		if (bat_level_from_rest && SOC < BMT_status.UI_SOC)
+			BMT_status.UI_SOC = SOC;
+		bat_level_from_rest = false;
 
 		bat_meter_timeout = KAL_FALSE;
 		bat_spm_timeout = FALSE;
@@ -3494,7 +3500,7 @@ static void battery_timer_resume(void)
 	get_xtime_and_monotonic_and_sleep_offset(&xts, &tom, &bat_time_after_sleep);
 	battery_charging_control(CHARGING_CMD_GET_IS_PCM_TIMER_TRIGGER,&is_pcm_timer_trigger);
 
-	if(is_pcm_timer_trigger == KAL_TRUE || bat_spm_timeout)
+	if(is_pcm_timer_trigger == KAL_TRUE || bat_spm_timeout || bat_level_from_rest)
 	{	
 		mutex_lock(&bat_mutex);
 		BAT_thread();
